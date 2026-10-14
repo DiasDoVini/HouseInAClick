@@ -3,6 +3,29 @@
 Mod de tModLoader (1.4.4) com itens de construção instantânea. Você segura a planta,
 clica num ponto do mundo e a estrutura nasce ali.
 
+## Sumário
+
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação](#instalação)
+- [Caixa de Plantas](#caixa-de-plantas) e [Os itens](#os-itens)
+- [Como funciona](#como-funciona)
+- [Configuração](#configuração)
+- [Multiplayer](#multiplayer)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Desenvolvimento](#desenvolvimento)
+
+## Pré-requisitos
+
+- Terraria com o [tModLoader](https://github.com/tModLoader/tModLoader) 1.4.4.
+- Opcional: o mod Magic Storage, necessário apenas para a Planta: Oficina Mágica.
+- Para compilar: .NET SDK 8 (`net8.0`) e o tModLoader instalado (o projeto importa o `tMLMod.targets` dele).
+
+## Instalação
+
+Compile o mod (veja [Desenvolvimento](#desenvolvimento)): o `dotnet build` gera o
+`HouseInAClick.tmod` na pasta `Mods` do tModLoader, e o mod aparece em *Workshop > Gerenciar Mods*.
+Ele é marcado como `side = Both`, então vale para cliente e servidor.
+
 ## Caixa de Plantas
 
 Feita com **1 bloco de terra**, em qualquer lugar. Clique direito para abrir: sai uma de cada
@@ -30,7 +53,7 @@ também têm receita própria.
 
 ### Planta: Arsenal de Testes (`ArmoryBlueprint`)
 
-**Clique direito alterna entre dois arsenais.**
+**Clique direito alterna entre três arsenais** (tudo do jogo, Artes da Guerra e plano temático).
 
 #### Modo 1: tudo do jogo
 
@@ -308,10 +331,24 @@ No menu de mods, em *Configurações*:
 O cliente só envia um pedido; **quem constrói é o servidor**, que valida a distância e
 sincroniza os tiles de volta. Assim os baús e o framing ficam consistentes para todo mundo.
 
+## Estrutura do repositório
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `HouseInAClick.cs` | Classe do mod; recebe o pacote de pedido de construção (`BuildRequest`) |
+| `Content/Items/` | Os itens de planta (código e ícone `.png`), a base `BlueprintItem` e a `BlueprintCrate` |
+| `Common/` | Construtores de cada estrutura (`*Builder.cs`), catálogos do arsenal, temas, utilitários, configuração, ponte com o Magic Storage, prévia da área e autoteste |
+| `Localization/` | Textos em `en-US` e `pt-BR` (`.hjson`) |
+| `build.txt` | Metadados do mod (autor, versão, nome, lado) |
+| `description.txt` | Descrição do mod |
+
 ## Desenvolvimento
 
-O projeto fica em `C:\Users\Vini\Dev\HouseInAClick` e há uma junção para ele em
-`Documents\My Games\Terraria\tModLoader\ModSources\HouseInAClick`.
+O `HouseInAClick.csproj` mira `net8.0` e importa o `tMLMod.targets` do tModLoader a partir do
+caminho padrão da Steam (`C:\Program Files (x86)\Steam\steamapps\common\tModLoader`). Se o seu
+tModLoader estiver em outro lugar, ajuste esse caminho no `.csproj`. Para desenvolver, deixe a
+pasta do projeto em `Documents\My Games\Terraria\tModLoader\ModSources\HouseInAClick` (ou crie uma
+junção para ela).
 
 ```bash
 dotnet build
