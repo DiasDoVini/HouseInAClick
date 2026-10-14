@@ -1,0 +1,6 @@
+author = Vini
+version = 0.1
+displayName = House In A Click
+homepage =
+description = Itens que constroem uma casa habitavel ou uma oficina completa com um unico clique.
+side = Both

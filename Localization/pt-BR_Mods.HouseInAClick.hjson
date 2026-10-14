@@ -1,0 +1,233 @@
+Items: {
+	HouseBlueprint: {
+		DisplayName: Planta: Casa Aconchegante
+		Tooltip: Constroi uma casa fechada e mobiliada onde voce clicar
+	}
+
+	BiomeHouseBlueprint: {
+		DisplayName: Planta: Casa do Bioma
+		Tooltip: Uma casa habitavel no tema de cada bioma
+	}
+
+	WorkshopBlueprint: {
+		DisplayName: Planta: Oficina Completa
+		Tooltip: Constroi uma oficina com todas as bancadas do jogo, cada uma com seu bau
+	}
+
+	MagicWorkshopBlueprint: {
+		DisplayName: Planta: Oficina Magica
+		Tooltip: Oficina completa com uma rede do Magic Storage ja montada e conectada
+	}
+
+	FlatlandBlueprint: {
+		DisplayName: Planta: Terreno Plano
+		Tooltip: Aplaina uma faixa enorme de terreno onde voce clicar
+	}
+
+	ArenaBlueprint: {
+		DisplayName: Planta: Arena de Chefe
+		Tooltip: Arena para lutas contra chefes, com plataformas e todos os buffs de ambiente
+	}
+
+	MansionBlueprint: {
+		DisplayName: Planta: Mansao Subterranea
+		Tooltip: Mansao de varios andares com quartos para NPCs
+	}
+
+	SpaceStationBlueprint: {
+		DisplayName: Planta: Estacao Espacial
+		Tooltip: Estacao espacial flutuante com modulo habitavel e paineis solares
+	}
+
+	HellBridgeBlueprint: {
+		DisplayName: Planta: Ponte da Parede de Carne
+		Tooltip: Tunel de batalha no submundo para enfrentar a Parede de Carne
+	}
+
+	OasisBlueprint: {
+		DisplayName: Planta: Oasis
+		Tooltip: Lago com palmeiras, areia e pier
+	}
+
+	ShimmerCaveBlueprint: {
+		DisplayName: Planta: Caverna de Shimmer
+		Tooltip: Caverna de aetherium com um lago de shimmer
+	}
+
+	SwordShrineBlueprint: {
+		DisplayName: Planta: Santuario da Espada
+		Tooltip: Caverna com a espada encantada verdadeira na pedra
+	}
+
+	ArmoryBlueprint: {
+		DisplayName: Planta: Arsenal de Testes
+		Tooltip: Baus com todas as armas, ferramentas e municoes, separados por categoria
+	}
+
+	FarmBlueprint: {
+		DisplayName: Planta: Fazendas
+		Tooltip: As fazendas classicas do Terraria; clique direito troca qual sera construida
+	}
+
+	BlueprintCrate: {
+		DisplayName: Caixa de Plantas
+		Tooltip: Feita com um bloco de terra
+	}
+}
+
+Configs: {
+	HouseInAClickConfig: {
+		DisplayName: House In A Click
+
+		Headers: {
+			Casa: Casa
+			Oficina: Oficina
+			MagicStorage: Magic Storage
+			Terreno: Terreno plano
+			Arena: Arena de chefe
+			Mansao: Mansao subterranea
+			PonteSubmundo: Ponte da Parede de Carne
+			Arsenal: Arsenal de testes
+			Geral: Geral
+		}
+
+		HouseInteriorWidth: {
+			Label: Largura interna da casa
+			Tooltip: Quantidade de tiles do comodo, sem contar as paredes
+		}
+
+		HouseInteriorHeight: {
+			Label: Altura interna da casa
+			Tooltip: Quantidade de tiles do comodo, sem contar piso e teto
+		}
+
+		WorkshopRowWidth: {
+			Label: Largura de cada andar da oficina
+			Tooltip: Andares mais largos deixam o predio mais baixo
+		}
+
+		WorkshopChests: {
+			Label: Bau ao lado de cada bancada
+			Tooltip: Desligue para uma oficina so com as estacoes
+		}
+
+		MagicStorageUnitTier: {
+			Label: Tier das unidades do Magic Storage
+			Tooltip: Tier das Storage Units que a oficina magica coloca
+		}
+
+		MagicStorageUnits: {
+			Label: Quantidade de unidades do Magic Storage
+			Tooltip: Limitada ao que cabe em duas fileiras no terreo da oficina magica
+		}
+
+		FlatlandWidth: {
+			Label: Largura do terreno plano
+			Tooltip: Quantos tiles de largura sao aplainados
+		}
+
+		FlatlandClearHeight: {
+			Label: Altura livre acima do terreno
+			Tooltip: Quantos tiles acima da superficie sao esvaziados
+		}
+
+		FlatlandFillDepth: {
+			Label: Profundidade do aterro
+			Tooltip: Ate quantos tiles abaixo da superficie os buracos sao preenchidos com terra
+		}
+
+		ArenaWidth: {
+			Label: Largura da arena
+			Tooltip: Largura total em tiles
+		}
+
+		ArenaLayers: {
+			Label: Camadas de plataforma da arena
+			Tooltip: Quantas fileiras de plataforma acima do chao
+		}
+
+		ArenaLayerSpacing: {
+			Label: Espacamento entre camadas
+			Tooltip: Distancia vertical em tiles entre uma plataforma e a proxima
+		}
+
+		MansionFloors: {
+			Label: Andares da mansao
+			Tooltip: Quantos andares de quartos
+		}
+
+		MansionRoomsPerSide: {
+			Label: Quartos de cada lado do salao
+			Tooltip: Cada andar tem esse numero de quartos a esquerda e a direita
+		}
+
+		HellBridgeWidth: {
+			Label: Largura da ponte do submundo
+			Tooltip: Comprimento do tunel em tiles
+		}
+
+		ArmoryChestsPerRow: {
+			Label: Baus por andar do arsenal
+			Tooltip: Mais baus por andar deixam o predio mais largo e mais baixo
+		}
+
+		ArmoryIncludeModded: {
+			Label: Incluir itens de outros mods no arsenal
+			Tooltip: Com mods grandes ativos isso pode gerar centenas de baus
+		}
+
+		DropClearedTiles: {
+			Label: Soltar os blocos removidos
+			Tooltip: Casa e oficinas. As construcoes grandes nunca soltam itens
+		}
+
+		MaxBuildDistance: {
+			Label: Distancia maxima (multiplayer)
+			Tooltip: Limite em tiles entre o jogador e o ponto de construcao no servidor
+		}
+	}
+
+	MagicStorageTier: {
+		Tooltip: ""
+
+		Basic: {
+			Label: Basica
+			// Tooltip: ""
+		}
+
+		Demonite: {
+			Label: Demonita
+			// Tooltip: ""
+		}
+
+		Crimtane: {
+			Label: Carmesim
+			// Tooltip: ""
+		}
+
+		Hellstone: {
+			Label: Pedra infernal
+			// Tooltip: ""
+		}
+
+		Hallowed: {
+			Label: Consagrada
+			// Tooltip: ""
+		}
+
+		BlueChlorophyte: {
+			Label: Clorofita azul
+			// Tooltip: ""
+		}
+
+		Luminite: {
+			Label: Luminita
+			// Tooltip: ""
+		}
+
+		Terra: {
+			Label: Terra
+			// Tooltip: ""
+		}
+	}
+}

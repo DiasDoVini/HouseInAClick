@@ -1,0 +1,4 @@
+House In A Click adiciona dois itens de construcao instantanea:
+
+- Planta: Casa Aconchegante - constroi uma casa fechada, mobiliada e valida como moradia de NPC no ponto onde voce clicar.
+- Planta: Oficina Completa - constroi um galpao de varios andares com todas as bancadas de criacao e processamento do jogo, cada uma com um bau do lado.
