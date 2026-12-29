@@ -25,16 +25,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no chao: um arsenal de testes sobe a partir do tile apontado",
-			"Tudo do jogo: armas, ferramentas e municoes separadas por categoria",
-			"Artes da Guerra: baus nas categorias do documento de cobertura, com as listas de cada arte",
-			"Plano tematico: um bau por familia de material, nas listas do plano tematico",
-			"O nome do bau mostra a categoria; cada categoria usa um tipo de bau diferente",
-			"Terreo com bonecos de treino para testar o dano",
-			"Clique direito troca entre os tres arsenais"
-		};
-
 		public override byte GetVariant(Player player) => variant;
 
 		public override bool AltFunctionUse(Player player) => true;
@@ -47,7 +37,7 @@ namespace HouseInAClick.Content.Items
 			if (player.whoAmI == Main.myPlayer)
 			{
 				variant = (byte)((variant + 1) % ArmoryBuilder.VariantCount);
-				Main.NewText("Arsenal: " + ArmoryBuilder.NameOf(variant), PreviewColor);
+				Main.NewText(Loc.T("Items.ArmoryBlueprint.Switched", ArmoryBuilder.NameOf(variant)), PreviewColor);
 			}
 
 			return true;
@@ -56,7 +46,7 @@ namespace HouseInAClick.Content.Items
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
 			base.ModifyTooltips(tooltips);
-			tooltips.Add(new TooltipLine(Mod, "Variant", "Arsenal atual: " + ArmoryBuilder.NameOf(variant)) {
+			tooltips.Add(new TooltipLine(Mod, "Variant", Loc.T("Items.ArmoryBlueprint.Current", ArmoryBuilder.NameOf(variant))) {
 				OverrideColor = PreviewColor
 			});
 		}

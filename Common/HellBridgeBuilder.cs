@@ -45,7 +45,7 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(left, roof, width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para a ponte.";
+				message = Loc.T("Messages.HellBridge.TooClose");
 				return false;
 			}
 
@@ -101,12 +101,12 @@ namespace HouseInAClick.Common
 
 			BuildUtils.SyncArea(left - 1, roof - 1, width + 2, area.Height + 2);
 
-			message = $"Ponte para a Parede de Carne pronta: {width} tiles, {campfires} fogueiras, {hearts} lanternas de coracao, {stars} estrelas na garrafa.";
+			message = Loc.T("Messages.HellBridge.Done", width, campfires, hearts, stars);
 			if (preserved > 0)
-				message += $" {preserved} tiles de baus ou altares foram preservados no caminho.";
+				message += Loc.T("Messages.PreservedOnPath", preserved);
 
 			if (floorY < Main.UnderworldLayer)
-				message += " Dica: ela foi feita para o submundo.";
+				message += Loc.T("Messages.HellBridge.Hint");
 
 			return true;
 		}

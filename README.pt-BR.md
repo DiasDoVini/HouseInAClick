@@ -12,6 +12,7 @@ clica num ponto do mundo e a estrutura nasce ali.
 - [Caixa de Plantas](#caixa-de-plantas) e [Os itens](#os-itens)
 - [Como funciona](#como-funciona)
 - [Configuração](#configuração)
+- [Idioma](#idioma)
 - [Multiplayer](#multiplayer)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Desenvolvimento](#desenvolvimento)
@@ -328,6 +329,13 @@ No menu de mods, em *Configurações*:
 | Soltar os blocos removidos | ligado | Desligue para apagar o terreno sem virar item |
 | Distância máxima (multiplayer) | 200 | Limite entre jogador e ponto de construção |
 
+## Idioma
+
+O inglês (`en-US`) é o padrão. O português (`pt-BR`) está incluído: troque em *Settings > Language* do
+Terraria e nomes de itens, tooltips, mensagens de construção, nomes de baús e rótulos da configuração acompanham.
+Todos os textos, inclusive os que o código mostra no jogo, ficam em `Localization/*.hjson` (lidos por
+`Common/Loc.cs`); para adicionar um idioma, copie `en-US_Mods.HouseInAClick.hjson` e traduza os valores.
+
 ## Multiplayer
 
 O cliente só envia um pedido; **quem constrói é o servidor**, que valida a distância e
@@ -340,7 +348,7 @@ sincroniza os tiles de volta. Assim os baús e o framing ficam consistentes para
 | `HouseInAClick.cs` | Classe do mod; recebe o pacote de pedido de construção (`BuildRequest`) |
 | `Content/Items/` | Os itens de planta (código e ícone `.png`), a base `BlueprintItem` e a `BlueprintCrate` |
 | `Common/` | Construtores de cada estrutura (`*Builder.cs`), catálogos do arsenal, temas, utilitários, configuração, ponte com o Magic Storage, prévia da área e autoteste |
-| `Localization/` | Textos em `en-US` e `pt-BR` (`.hjson`) |
+| `Localization/` | Textos em `en-US` (padrão) e `pt-BR` (`.hjson`) |
 | `build.txt` | Metadados do mod (autor, versão, nome, lado) |
 | `description.txt` | Descrição do mod |
 

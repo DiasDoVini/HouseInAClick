@@ -46,13 +46,13 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para a estacao.";
+				message = Loc.T("Messages.Space.TooClose");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.";
+				message = Loc.T("Messages.AreaBlocked");
 				return false;
 			}
 
@@ -135,11 +135,10 @@ namespace HouseInAClick.Common
 			BuildUtils.SyncArea(area.X - 1, area.Y - 1, area.Width + 2, area.Height + 2);
 
 			bool valid = BuildUtils.IsValidHousing(cursorX, floorY - 2);
-			message = $"Estacao espacial pronta: modulo central {(valid ? "habitavel" : "construido, mas a checagem de moradia falhou")}, "
-				+ $"{doors} portas, {panels} paineis solares.";
+			message = Loc.T(valid ? "Messages.Space.DoneValid" : "Messages.Space.DoneInvalid", doors, panels);
 
 			if (floorY > WorldSpaceHint())
-				message += " Dica: ela fica mais bonita no espaco, bem no alto do ceu.";
+				message += Loc.T("Messages.Space.Hint");
 
 			return true;
 		}

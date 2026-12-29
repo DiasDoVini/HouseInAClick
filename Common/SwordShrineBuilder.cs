@@ -39,13 +39,13 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para o santuario.";
+				message = Loc.T("Messages.Shrine.TooClose");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.";
+				message = Loc.T("Messages.AreaBlocked");
 				return false;
 			}
 
@@ -165,8 +165,8 @@ namespace HouseInAClick.Common
 			int shaft = RoomKit.DigAccessShaft(cursorX + ShaftOffset, cy - (int)RadiusY + 1, 400, cy - 4);
 
 			message = hasSword
-				? $"Santuario pronto: espada encantada no monte, {water} tiles de agua, {vines} trepadeiras, poco de acesso de {shaft} tiles."
-				: "Santuario construido, mas a espada nao encaixou no monte.";
+				? Loc.T("Messages.Shrine.Done", water, vines, shaft)
+				: Loc.T("Messages.Shrine.NoSword");
 			return true;
 		}
 

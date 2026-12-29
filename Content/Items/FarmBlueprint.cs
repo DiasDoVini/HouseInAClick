@@ -25,16 +25,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no chao: a fazenda escolhida sobe a partir do tile apontado",
-			"Mobs (AFK): plataformas de spawn, lava rasa, velas d agua e cabine segura",
-			"Ervas: as 7 ervas plantadas nos vasos certos, crescem em qualquer bioma",
-			"Estatuas: estatuas de slime, coracao e estrela ligadas a temporizadores",
-			"Cristais: fileiras de pedra perola (use no Consagrado)",
-			"Cogumelos: grama de cogumelo sobre lama, para o bioma e os vermes trufa",
-			"Clique direito troca a fazenda"
-		};
-
 		public override byte GetVariant(Player player) => kind;
 
 		public override bool AltFunctionUse(Player player) => true;
@@ -47,7 +37,7 @@ namespace HouseInAClick.Content.Items
 			if (player.whoAmI == Main.myPlayer)
 			{
 				kind = (byte)((kind + 1) % FarmBuilder.KindCount);
-				Main.NewText("Fazenda: " + FarmBuilder.NameOf((FarmKind)kind), PreviewColor);
+				Main.NewText(Loc.T("Items.FarmBlueprint.Switched", FarmBuilder.NameOf((FarmKind)kind)), PreviewColor);
 			}
 
 			return true;
@@ -56,7 +46,7 @@ namespace HouseInAClick.Content.Items
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
 			base.ModifyTooltips(tooltips);
-			tooltips.Add(new TooltipLine(Mod, "Kind", "Fazenda atual: " + FarmBuilder.NameOf((FarmKind)kind)) {
+			tooltips.Add(new TooltipLine(Mod, "Kind", Loc.T("Items.FarmBlueprint.Current", FarmBuilder.NameOf((FarmKind)kind))) {
 				OverrideColor = PreviewColor
 			});
 		}

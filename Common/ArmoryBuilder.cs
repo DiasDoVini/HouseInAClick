@@ -44,9 +44,9 @@ namespace HouseInAClick.Common
 		public const byte VariantCount = 3;
 
 		public static string NameOf(byte variant) => variant switch {
-			VariantWarArts => "Artes da Guerra",
-			VariantThemed => "Plano tematico",
-			_ => "Tudo do jogo"
+			VariantWarArts => Loc.T("Messages.Armory.NameWarArts"),
+			VariantThemed => Loc.T("Messages.Armory.NameThemed"),
+			_ => Loc.T("Messages.Armory.NameAll")
 		};
 
 		public static Rectangle GetFootprint(int cursorX, int cursorY, byte variant)
@@ -66,19 +66,19 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para o arsenal.";
+				message = Loc.T("Messages.Armory.TooClose");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.";
+				message = Loc.T("Messages.AreaBlocked");
 				return false;
 			}
 
 			if (CountFreeChests() < plan.Chests.Count)
 			{
-				message = $"O mundo nao tem espaco para mais {plan.Chests.Count} baus.";
+				message = Loc.T("Messages.Armory.NoRoom", plan.Chests.Count);
 				return false;
 			}
 
@@ -155,11 +155,10 @@ namespace HouseInAClick.Common
 
 			BuildUtils.SyncArea(area.X - 1, area.Y - 1, area.Width + 2, area.Height + 2);
 
-			message = $"Arsenal ({NameOf(variant)}) pronto: {stored} de {plan.ItemCount} itens em {placedChests} baus, "
-				+ $"{plan.Categories} categorias, {dummies} bonecos de treino. Passe o mouse no bau para ver a categoria.";
+			message = Loc.T("Messages.Armory.Done", NameOf(variant), stored, plan.ItemCount, placedChests, plan.Categories, dummies);
 
 			if (variant != VariantAll && WarArtsCatalog.Unresolved.Count > 0)
-				message += $" Nao encontrei {WarArtsCatalog.Unresolved.Count} itens citados: {string.Join(", ", WarArtsCatalog.Unresolved)}.";
+				message += Loc.T("Messages.Armory.Unresolved", WarArtsCatalog.Unresolved.Count, string.Join(", ", WarArtsCatalog.Unresolved));
 			return true;
 		}
 
@@ -212,7 +211,7 @@ namespace HouseInAClick.Common
 			// end of a row, push an empty slot so both land on the next one.
 			for (int i = 0; i + 1 < chests.Count; i++)
 			{
-				bool pair = chests[i + 1].Item1.StartsWith("Mun ");
+				bool pair = chests[i + 1].Item1.StartsWith(Loc.T("Chests.AmmoPrefix"));
 				if (pair && i % perRow == perRow - 1)
 				{
 					chests.Insert(i, (null, 0, null));

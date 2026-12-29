@@ -32,13 +32,13 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para construir aqui.";
+				message = Loc.T("Messages.House.TooClose");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage no caminho. Escolha outro lugar.";
+				message = Loc.T("Messages.House.Blocked");
 				return false;
 			}
 
@@ -60,10 +60,10 @@ namespace HouseInAClick.Common
 
 			bool valid = BuildUtils.IsValidHousing(left + area.Width / 2, floorY - 2);
 			message = valid
-				? $"Casa ({theme.Name}) pronta! O quarto passou na checagem de moradia ({doors} portas)."
+				? Loc.T("Messages.House.Valid", theme.Name, doors)
 				: doors > 0
-					? $"Casa ({theme.Name}) construida, mas a checagem de moradia falhou. Veja se algo bloqueia as paredes."
-					: $"Casa ({theme.Name}) construida, mas as portas nao couberam. Confira as entradas.";
+					? Loc.T("Messages.House.InvalidHousing", theme.Name)
+					: Loc.T("Messages.House.NoDoors", theme.Name);
 
 			return true;
 		}

@@ -14,14 +14,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no chao: a arena sobe a partir do tile apontado",
-			"Chao de asfalto e varias camadas de plataforma",
-			"Fogueiras, lanternas de coracao, estrelas na garrafa e piscina de mel",
-			"Girassol, bola de cristal, caixa de municao, mesa enfeiticada, afiador, mesa de guerra, bolo, estatua de Bast e gnomo",
-			"Largura, camadas e espacamento ajustaveis na configuracao do mod"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

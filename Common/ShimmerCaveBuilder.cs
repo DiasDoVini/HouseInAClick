@@ -41,13 +41,13 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para a caverna.";
+				message = Loc.T("Messages.Shimmer.TooClose");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.";
+				message = Loc.T("Messages.AreaBlocked");
 				return false;
 			}
 
@@ -138,8 +138,7 @@ namespace HouseInAClick.Common
 			// Starts inside the dome so it cuts through the shell on its way up.
 			int shaft = RoomKit.DigAccessShaft(cursorX, cy - (int)RadiusY, 400, floorY - 1);
 
-			message = $"Caverna de shimmer pronta: {shimmer} tiles de shimmer, ponte de cristal, {lights} luzes, poco de acesso de {shaft} tiles. "
-				+ "Cuidado: o shimmer transforma itens e faz voce atravessar o chao.";
+			message = Loc.T("Messages.Shimmer.Done", shimmer, lights, shaft);
 			return true;
 		}
 

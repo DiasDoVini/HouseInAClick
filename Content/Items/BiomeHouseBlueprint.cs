@@ -25,12 +25,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int Rarity => ItemRarityID.Green;
 
-		protected override string[] UsageLines => new[] {
-			"Clique onde quiser: uma casa habitavel no tema do bioma",
-			"Madeira, parede, porta, moveis, tocha e lustre do conjunto de cada bioma",
-			"Clique direito troca o tema: automatico ou um bioma fixo"
-		};
-
 		public override byte GetVariant(Player player)
 			=> mode == 0 ? (byte)Themes.Detect(player) : (byte)(mode - 1);
 
@@ -44,7 +38,7 @@ namespace HouseInAClick.Content.Items
 			if (player.whoAmI == Main.myPlayer)
 			{
 				mode = (byte)((mode + 1) % (Themes.BiomeHouseCount + 1));
-				Main.NewText("Casa do bioma: " + ModeText(player), new Color(120, 220, 200));
+				Main.NewText(Loc.T("Items.BiomeHouseBlueprint.Switched", ModeText(player)), new Color(120, 220, 200));
 			}
 
 			return true;
@@ -53,7 +47,7 @@ namespace HouseInAClick.Content.Items
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
 			base.ModifyTooltips(tooltips);
-			tooltips.Add(new TooltipLine(Mod, "Mode", "Tema atual: " + ModeText(Main.LocalPlayer)) {
+			tooltips.Add(new TooltipLine(Mod, "Mode", Loc.T("Items.BiomeHouseBlueprint.Current", ModeText(Main.LocalPlayer))) {
 				OverrideColor = new Color(120, 220, 200)
 			});
 		}
@@ -61,7 +55,7 @@ namespace HouseInAClick.Content.Items
 		private string ModeText(Player player)
 		{
 			string current = Themes.Get((BiomeTheme)GetVariant(player)).Name;
-			return mode == 0 ? $"automatico (agora: {current})" : current;
+			return mode == 0 ? Loc.T("Items.BiomeHouseBlueprint.ModeAuto", current) : current;
 		}
 
 		public override void SaveData(TagCompound tag)

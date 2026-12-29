@@ -15,13 +15,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no ceu: a estacao nasce no tile apontado, flutuando",
-			"Modulo central habitavel de meteorito com janelas de vidro",
-			"Passarelas, bracos com paineis solares, antena e motor",
-			"Fica melhor bem no alto, na camada do espaco"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

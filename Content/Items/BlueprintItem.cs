@@ -19,8 +19,6 @@ namespace HouseInAClick.Content.Items
 
 		public abstract Color PreviewColor { get; }
 
-		protected abstract string[] UsageLines { get; }
-
 		protected virtual int Rarity => ItemRarityID.Blue;
 
 		protected virtual int UseTime => 30;
@@ -53,9 +51,9 @@ namespace HouseInAClick.Content.Items
 
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
-			string[] lines = UsageLines;
-			for (int i = 0; i < lines.Length; i++)
-				tooltips.Add(new TooltipLine(Mod, "Usage" + i, lines[i]));
+			// Usage lines live in the localization files as Items.<ClassName>.Usage0, Usage1...
+			for (int i = 0; Loc.Exists($"Items.{Name}.Usage{i}"); i++)
+				tooltips.Add(new TooltipLine(Mod, "Usage" + i, Loc.T($"Items.{Name}.Usage{i}")));
 		}
 
 		public override bool? UseItem(Player player)

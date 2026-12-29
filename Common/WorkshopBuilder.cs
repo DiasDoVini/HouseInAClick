@@ -131,7 +131,7 @@ namespace HouseInAClick.Common
 		{
 			if (magic && !MagicStorageBridge.Available)
 			{
-				message = "O mod Magic Storage precisa estar ativo para a oficina magica.";
+				message = Loc.T("Messages.Workshop.NeedsMagicStorage");
 				return false;
 			}
 
@@ -147,13 +147,13 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Nao ha espaco para a oficina aqui. Tente mais longe das bordas e do ceu.";
+				message = Loc.T("Messages.Workshop.NoSpace");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.";
+				message = Loc.T("Messages.AreaBlocked");
 				return false;
 			}
 
@@ -262,11 +262,11 @@ namespace HouseInAClick.Common
 			BuildUtils.SyncArea(area.X - 1, area.Y - 1, area.Width + 2, area.Height + 2);
 
 			message = magic
-				? $"Oficina magica pronta: {placed} estacoes em {layout.Rows.Count} andares. {storageReport}"
-				: $"Oficina pronta: {placed} estacoes e {chests} baus em {layout.Rows.Count} andares.";
+				? Loc.T("Messages.Workshop.DoneMagic", placed, layout.Rows.Count, storageReport)
+				: Loc.T("Messages.Workshop.Done", placed, chests, layout.Rows.Count);
 
 			if (failed > 0)
-				message += $" {failed} estacoes nao couberam.";
+				message += Loc.T("Messages.Workshop.Failed", failed);
 
 			return true;
 		}
@@ -320,13 +320,13 @@ namespace HouseInAClick.Common
 				MagicStorageBridge.SyncEntity(stationsX + k % slotsPerRow * ComponentSize, floorY - ComponentSize * (row + 1));
 			}
 
-			string report = $"Magic Storage: {units} unidades {layout.Tier}";
+			string report = Loc.T("Messages.Workshop.Storage", units, layout.Tier);
 			report += loaded >= 0
-				? $", {loaded} bancadas carregadas na Crafting Access."
-				: ", mas nao consegui carregar as bancadas na Crafting Access.";
+				? Loc.T("Messages.Workshop.StorageLoaded", loaded)
+				: Loc.T("Messages.Workshop.StorageNotLoaded");
 
 			if (missing > 0)
-				report += $" {missing} pecas nao encaixaram.";
+				report += Loc.T("Messages.Workshop.StorageMissing", missing);
 
 			return report;
 		}

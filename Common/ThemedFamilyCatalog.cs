@@ -19,165 +19,167 @@ namespace HouseInAClick.Common
 
 		private static List<(string Name, int Chest, List<int> Items)> cached;
 		private static bool cachedModded;
+		private static int cachedLang;
 
 		public static List<(string Name, int Chest, List<int> Items)> Build(bool includeModded)
 		{
-			if (cached != null && cachedModded == includeModded)
+			if (cached != null && cachedModded == includeModded && cachedLang == Terraria.Localization.Language.ActiveCulture.LegacyId)
 				return cached;
 
 			WarArtsCatalog.Unresolved.Clear();
 			var list = new List<(string, int, List<int>)>();
 
 			// Pre hardmode families.
-			WarArtsCatalog.Named(list, "Madeiras", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Madeiras"), PreHardmodeChest,
 				"WoodenSword", "BorealWoodSword", "RichMahoganySword", "PalmWoodSword", "EbonwoodSword",
 				"ShadewoodSword", "PearlwoodSword", "AshWoodSword", "WoodenBow", "BorealWoodBow",
 				"RichMahoganyBow", "PalmWoodBow", "EbonwoodBow", "ShadewoodBow", "PearlwoodBow", "AshWoodBow",
 				"WoodYoyo");
-			WarArtsCatalog.Named(list, "Cactos", PreHardmodeChest, "CactusSword");
-			WarArtsCatalog.Named(list, "Cobre e estanho", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Cactos"), PreHardmodeChest, "CactusSword");
+			WarArtsCatalog.Named(list, Loc.Chest("CobreEEstanho"), PreHardmodeChest,
 				"CopperShortsword", "CopperBroadsword", "CopperBow", "TinShortsword", "TinBroadsword", "TinBow");
-			WarArtsCatalog.Named(list, "Ferro e chumbo", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("FerroEChumbo"), PreHardmodeChest,
 				"IronShortsword", "IronBroadsword", "IronBow", "LeadShortsword", "LeadBroadsword", "LeadBow",
 				"GravediggerShovel");
-			WarArtsCatalog.Named(list, "Prata e tungstenio", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("PrataETungstenio"), PreHardmodeChest,
 				"SilverShortsword", "SilverBroadsword", "SilverBow", "TungstenShortsword", "TungstenBroadsword",
 				"TungstenBow");
-			WarArtsCatalog.Named(list, "Ouro e platina", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("OuroEPlatina"), PreHardmodeChest,
 				"GoldShortsword", "GoldBroadsword", "GoldBow", "PlatinumShortsword", "PlatinumBroadsword",
 				"PlatinumBow", "FlinxStaff");
-			WarArtsCatalog.Named(list, "Cajados de gema", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("CajadosDeGema"), PreHardmodeChest,
 				"AmethystStaff", "TopazStaff", "SapphireStaff", "EmeraldStaff", "RubyStaff", "DiamondStaff",
 				"AmberStaff");
-			WarArtsCatalog.Named(list, "Meteorito", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Meteorito"), PreHardmodeChest,
 				"SpaceGun", "MeteorStaff", "BluePhaseblade", "RedPhaseblade", "GreenPhaseblade",
 				"PurplePhaseblade", "WhitePhaseblade", "YellowPhaseblade");
-			WarArtsCatalog.Named(list, "Cristal", PreHardmodeChest, "Chik", "CrystalStorm", "MagicalHarp");
-			WarArtsCatalog.Named(list, "Demonita e escama", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Cristal"), PreHardmodeChest, "Chik", "CrystalStorm", "MagicalHarp");
+			WarArtsCatalog.Named(list, Loc.Chest("DemonitaEEscama"), PreHardmodeChest,
 				"LightsBane", "DemonBow", "CorruptYoyo", "WarAxeoftheNight", "TheBreaker");
-			WarArtsCatalog.Named(list, "Carmim e tecido", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("CarmimETecido"), PreHardmodeChest,
 				"BloodButcherer", "TendonBow", "TheMeatball", "CrimsonYoyo");
-			WarArtsCatalog.Named(list, "Hellstone", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Hellstone"), PreHardmodeChest,
 				"FieryGreatsword", "MoltenFury", "PhoenixBlaster", "Flamarang", "ImpStaff", "Sunfury",
 				"DarkLance", "FlowerofFire", "Flamelash");
-			WarArtsCatalog.Named(list, "Selva", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Selva"), PreHardmodeChest,
 				"BladeofGrass", "ThornChakram", "ThornWhip", "JungleYoyo");
-			WarArtsCatalog.Named(list, "Abelha", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Abelha"), PreHardmodeChest,
 				"BeeKeeper", "HornetStaff", "HiveFive", "BeeGun", "BeesKnees", "Beenade");
-			WarArtsCatalog.Named(list, "Osso e masmorra", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("OssoEMasmorra"), PreHardmodeChest,
 				"BoneWhip", "BoneSword", "Marrow", "Bone", "Muramasa", "BlueMoon", "AquaScepter", "WaterBolt",
 				"MagicMissile", "Handgun", "BookofSkulls");
-			WarArtsCatalog.Named(list, "Gelo", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Gelo"), PreHardmodeChest,
 				"Frostbrand", "IceSickle", "NorthPole", "IceBlade", "IceBoomerang", "IceBow", "FrostStaff",
 				"SnowballCannon", "CoolWhip", "WandofFrosting", "FrostDaggerfish");
-			WarArtsCatalog.Named(list, "Deserto e fossil", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("DesertoEFossil"), PreHardmodeChest,
 				"AmberStaff", "Sandgun", "MandibleBlade", "StormSpear", "ThunderZapper");
-			WarArtsCatalog.Named(list, "Ceu", PreHardmodeChest, "Starfury", "NimbusRod");
-			WarArtsCatalog.Named(list, "Orbe e coracao", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Ceu"), PreHardmodeChest, "Starfury", "NimbusRod");
+			WarArtsCatalog.Named(list, Loc.Chest("OrbeECoracao"), PreHardmodeChest,
 				"Musket", "Vilethorn", "BallOHurt", "TheUndertaker", "TheRottedFork", "CrimsonRod");
 
 			// Hardmode ores and souls.
-			WarArtsCatalog.Named(list, "Cobalto e paladio", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("CobaltoEPaladio"), HardmodeChest,
 				"CobaltSword", "CobaltNaginata", "CobaltRepeater", "PalladiumSword", "PalladiumPike",
 				"PalladiumRepeater");
-			WarArtsCatalog.Named(list, "Mithril e oricalco", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("MithrilEOricalco"), HardmodeChest,
 				"MythrilSword", "MythrilHalberd", "MythrilRepeater", "OrichalcumSword", "OrichalcumHalberd",
 				"OrichalcumRepeater");
-			WarArtsCatalog.Named(list, "Adamantite e titan", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("AdamantiteETitan"), HardmodeChest,
 				"AdamantiteSword", "AdamantiteGlaive", "AdamantiteRepeater", "TitaniumSword", "TitaniumTrident",
 				"TitaniumRepeater");
-			WarArtsCatalog.Named(list, "Consagrado", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Consagrado"), HardmodeChest,
 				"Excalibur", "TrueExcalibur", "Gungnir", "HallowedRepeater", "SwordWhip", "JoustingLance",
 				"LightDisc", "OpticStaff", "Drax");
-			WarArtsCatalog.Named(list, "Clorofita", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Clorofita"), HardmodeChest,
 				"ChlorophyteClaymore", "ChlorophyteSaber", "ChlorophytePartisan", "ChlorophyteShotbow",
 				"VenomStaff", "ChlorophyteGreataxe", "ChlorophyteWarhammer");
-			WarArtsCatalog.Named(list, "Almas da Luz", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("AlmasDaLuz"), HardmodeChest,
 				"SkyFracture", "CrystalVileShard", "CrystalStorm", "LightDisc", "Chik");
-			WarArtsCatalog.Named(list, "Almas da Noite", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("AlmasDaNoite"), HardmodeChest,
 				"CursedFlames", "GoldenShower", "OnyxBlaster", "DaoofPow", "MagicalHarp");
-			WarArtsCatalog.Named(list, "Almas Poder Visao", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("AlmasPoderVisao"), HardmodeChest,
 				"Megashark", "OpticStaff", "Flamethrower");
-			WarArtsCatalog.Named(list, "Espectro", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Espectro"), HardmodeChest,
 				"ShadowbeamStaff", "InfernoFork", "SpectreStaff", "PaladinsHammer", "SniperRifle",
 				"MagnetSphere", "Keybrand", "TacticalShotgun");
-			WarArtsCatalog.Named(list, "Mimicos", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Mimicos"), HardmodeChest,
 				"DaedalusStormbow", "FlyingKnife", "CrystalVileShard", "DartRifle", "ClingerStaff",
 				"ChainGuillotines", "SoulDrain", "FetidBaghnakhs", "MagicDagger");
 
 			// Lunar fragments, kept apart the way the theme table has them.
-			WarArtsCatalog.Named(list, "Solar", HardmodeChest, "SolarEruption", "DayBreak");
-			WarArtsCatalog.Named(list, "Vortex", HardmodeChest, "VortexBeater", "Phantasm");
-			WarArtsCatalog.Named(list, "Nebulosa", HardmodeChest, "NebulaBlaze", "NebulaArcanum");
-			WarArtsCatalog.Named(list, "Poeira Estelar", HardmodeChest, "StardustDragonStaff", "StardustCellStaff");
+			WarArtsCatalog.Named(list, Loc.Chest("Solar"), HardmodeChest, "SolarEruption", "DayBreak");
+			WarArtsCatalog.Named(list, Loc.Chest("Vortex"), HardmodeChest, "VortexBeater", "Phantasm");
+			WarArtsCatalog.Named(list, Loc.Chest("Nebulosa"), HardmodeChest, "NebulaBlaze", "NebulaArcanum");
+			WarArtsCatalog.Named(list, Loc.Chest("PoeiraEstelar"), HardmodeChest, "StardustDragonStaff", "StardustCellStaff");
 
 			// Events and bosses.
-			WarArtsCatalog.Named(list, "Duende", EventChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Duende"), EventChest,
 				"ShadowFlameBow", "ShadowFlameHexDoll", "ShadowFlameKnife", "CombatWrench");
-			WarArtsCatalog.Named(list, "Pirata", EventChest, "Cutlass", "PirateStaff", "Anchor");
-			WarArtsCatalog.Named(list, "Lua de Abobora", EventChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Pirata"), EventChest, "Cutlass", "PirateStaff", "Anchor");
+			WarArtsCatalog.Named(list, Loc.Chest("LuaDeAbobora"), EventChest,
 				"TheHorsemansBlade", "BatScepter", "RavenStaff", "CandyCornRifle", "JackOLanternLauncher",
 				"ScytheWhip", "StakeLauncher", "SpookyTwig");
-			WarArtsCatalog.Named(list, "Lua Gelada", EventChest,
+			WarArtsCatalog.Named(list, Loc.Chest("LuaGelada"), EventChest,
 				"ChristmasTreeSword", "Razorpine", "BlizzardStaff", "SnowmanCannon", "ElfMelter", "ChainGun",
 				"CandyCaneSword", "FruitcakeChakram", "RedRyder");
-			WarArtsCatalog.Named(list, "Marciano", EventChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Marciano"), EventChest,
 				"Xenopopper", "XenoStaff", "LaserMachinegun", "ElectrosphereLauncher", "InfluxWaver",
 				"ChargedBlasterCannon");
-			WarArtsCatalog.Named(list, "Exercito Antigo", EventChest,
+			WarArtsCatalog.Named(list, Loc.Chest("ExercitoAntigo"), EventChest,
 				"BrandoftheInferno", "MonkStaffT1", "MonkStaffT2", "MonkStaffT3", "DD2BetsyBow", "ApprenticeStaffT3",
 				"DD2PhoenixBow", "DD2SquireDemonSword", "DD2SquireBetsySword", "DD2BallistraTowerT1Popper",
 				"DD2ExplosiveTrapT1Popper", "DD2FlameburstTowerT1Popper", "DD2LightningAuraT1Popper");
-			WarArtsCatalog.Named(list, "Eclipse Solar", EventChest,
+			WarArtsCatalog.Named(list, Loc.Chest("EclipseSolar"), EventChest,
 				"DeathSickle", "PsychoKnife", "ToxicFlask", "NailGun", "BrokenHeroSword");
-			WarArtsCatalog.Named(list, "Lua de Sangue", EventChest,
+			WarArtsCatalog.Named(list, Loc.Chest("LuaDeSangue"), EventChest,
 				"SanguineStaff", "BloodRainBow", "DripplerCrippler", "VampireFrogStaff", "BloodyMachete");
-			WarArtsCatalog.Named(list, "Chefes pre-hardmode", BossChest,
+			WarArtsCatalog.Named(list, Loc.Chest("ChefesPreHardmode"), BossChest,
 				"PewMaticHorn", "WeatherPain", "HoundiusShootius", "BreakerBlade", "ClockworkAssaultRifle",
 				"LaserRifle", "Vilethorn", "BallOHurt");
-			WarArtsCatalog.Named(list, "Plantera", BossChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Plantera"), BossChest,
 				"GrenadeLauncher", "VenusMagnum", "NettleBurst", "LeafBlower", "FlowerPow", "WaspGun",
 				"Seedler", "PygmyStaff", "ThornHook");
-			WarArtsCatalog.Named(list, "Golem", BossChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Golem"), BossChest,
 				"Stynger", "PossessedHatchet", "HeatRay", "StaffofEarth", "GolemFist", "SunStone");
-			WarArtsCatalog.Named(list, "Duque Fishron", BossChest,
+			WarArtsCatalog.Named(list, Loc.Chest("DuqueFishron"), BossChest,
 				"Flairon", "Tsunami", "RazorbladeTyphoon", "TempestStaff", "BubbleGun");
-			WarArtsCatalog.Named(list, "Imperatriz", BossChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Imperatriz"), BossChest,
 				"PiercingStarlight", "FairyQueenMagicItem", "FairyQueenRangedItem", "RainbowWhip",
 				"EmpressBlade", "StellarTune");
-			WarArtsCatalog.Named(list, "Senhor da Lua", BossChest,
+			WarArtsCatalog.Named(list, Loc.Chest("SenhorDaLua"), BossChest,
 				"Meowmere", "StarWrath", "Terrarian", "SDMG", "Celeb2", "LastPrism", "LunarFlareBook",
 				"RainbowCrystalStaff", "LunarPortalStaff", "MoonlordTurretStaff");
 
 			// Families the theme table lists without a weapon by weapon breakdown.
-			WarArtsCatalog.Named(list, "Marinho", PreHardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("Marinho"), PreHardmodeChest,
 				"PurpleClubberfish", "Swordfish", "SawtoothShark", "ReaverShark", "Harpoon", "Trident",
 				"SlapHand", "FishronWings");
-			WarArtsCatalog.Named(list, "Shroomite e cogumelo", HardmodeChest,
+			WarArtsCatalog.Named(list, Loc.Chest("ShroomiteECogumelo"), HardmodeChest,
 				"MushroomSpear", "Hammush", "ShroomiteDiggingClaw");
-			WarArtsCatalog.Named(list, "Besouro", HardmodeChest, "BeetleHusk");
+			WarArtsCatalog.Named(list, Loc.Chest("Besouro"), HardmodeChest, "BeetleHusk");
 
 			// Every yoyo, the document's own family.
-			WarArtsCatalog.Generic(list, "Ioios", includeModded, i => ItemID.Sets.Yoyo[i.type], HardmodeChest);
+			WarArtsCatalog.Generic(list, Loc.Chest("Ioios"), includeModded, i => ItemID.Sets.Yoyo[i.type], HardmodeChest);
 
 			// Section 7: one chest per tool family.
-			WarArtsCatalog.Named(list, "Ferr hellstone", ToolChest, "MoltenPickaxe", "MoltenHamaxe");
-			WarArtsCatalog.Named(list, "Ferr consagradas", ToolChest, "PickaxeAxe", "Drax", "Picksaw");
-			WarArtsCatalog.Named(list, "Ferr ouro platina", ToolChest, "GoldPickaxe", "PlatinumPickaxe");
-			WarArtsCatalog.Named(list, "Ferr espectrais", ToolChest, "SpectrePickaxe", "SpectreHamaxe");
-			WarArtsCatalog.Named(list, "Ferr luminita", ToolChest,
+			WarArtsCatalog.Named(list, Loc.Chest("FerrHellstone"), ToolChest, "MoltenPickaxe", "MoltenHamaxe");
+			WarArtsCatalog.Named(list, Loc.Chest("FerrConsagradas"), ToolChest, "PickaxeAxe", "Drax", "Picksaw");
+			WarArtsCatalog.Named(list, Loc.Chest("FerrOuroPlatina"), ToolChest, "GoldPickaxe", "PlatinumPickaxe");
+			WarArtsCatalog.Named(list, Loc.Chest("FerrEspectrais"), ToolChest, "SpectrePickaxe", "SpectreHamaxe");
+			WarArtsCatalog.Named(list, Loc.Chest("FerrLuminita"), ToolChest,
 				"LunarHamaxeSolar", "LunarHamaxeVortex", "LunarHamaxeNebula", "LunarHamaxeStardust");
-			WarArtsCatalog.Named(list, "Ferr clorofita", ToolChest,
+			WarArtsCatalog.Named(list, Loc.Chest("FerrClorofita"), ToolChest,
 				"ChlorophytePickaxe", "ChlorophyteDrill", "ChlorophyteGreataxe", "ChlorophyteChainsaw",
 				"ChlorophyteWarhammer", "ChlorophyteJackhammer");
-			WarArtsCatalog.Named(list, "Ferr cobre a tungst", ToolChest,
+			WarArtsCatalog.Named(list, Loc.Chest("FerrCobreATungst"), ToolChest,
 				"CopperPickaxe", "TinPickaxe", "IronPickaxe", "LeadPickaxe", "SilverPickaxe", "TungstenPickaxe");
 
 			// Fishing poles got their own art in section 7, so they get their own chest (and bait).
-			WarArtsCatalog.Generic(list, "Varas de pesca", includeModded, i => i.fishingPole > 0, ToolChest);
+			WarArtsCatalog.Generic(list, Loc.Chest("VarasDePesca"), includeModded, i => i.fishingPole > 0, ToolChest);
 
 			cached = list;
 			cachedModded = includeModded;
+			cachedLang = Terraria.Localization.Language.ActiveCulture.LegacyId;
 			return cached;
 		}
 	}

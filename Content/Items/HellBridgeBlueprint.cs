@@ -15,14 +15,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no submundo: um tunel de batalha contra a Parede de Carne",
-			"Chao de asfalto, teto de obsidiana e laterais fechadas contra a lava",
-			"Segunda faixa de plataformas, fogueiras, lanternas de coracao e estrelas na garrafa",
-			"Baus e altares no caminho sao preservados",
-			"Largura ajustavel na configuracao do mod"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

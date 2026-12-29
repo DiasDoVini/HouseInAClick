@@ -1,189 +1,261 @@
 Items: {
 	HouseBlueprint: {
 		DisplayName: Blueprint: Cozy House
-		Tooltip: Constroi uma casa fechada e mobiliada onde voce clicar
+		Tooltip: Builds a closed, furnished house wherever you click
+		Usage0: Click anywhere: the house floor starts at the targeted tile
+		Usage1: Marble: doors on both sides, torches, chandelier, table, chair, workbench and bed
+		Usage2: The size already passes the NPC housing check
+		Usage3: Room size adjustable in the mod config
 	}
 
 	BiomeHouseBlueprint: {
 		DisplayName: Blueprint: Biome House
-		Tooltip: Uma casa habitavel no tema de cada bioma
+		Tooltip: A livable house themed after each biome
+		Switched: Biome house: {0}
+		Current: Current theme: {0}
+		ModeAuto: automatic (now: {0})
+		Usage0: Click anywhere: a livable house themed after the biome
+		Usage1: Wood, wall, door, furniture, torch and chandelier from each biome's set
+		Usage2: Right click switches the theme: automatic or a fixed biome
 	}
 
 	WorkshopBlueprint: {
 		DisplayName: Blueprint: Full Workshop
-		Tooltip: Constroi uma oficina com todas as bancadas do jogo, cada uma com seu bau
+		Tooltip: Builds a workshop with every crafting station in the game, each with its own chest
+		Usage0: Click the ground: the shed rises from the targeted tile
+		Usage1: Every crafting and processing station in the game, with a chest next to each
+		Usage2: Martian conduit plating, doors at both ends and platforms linking the floors
+		Usage3: Takes a lot of space: use on open ground
 	}
 
 	MagicWorkshopBlueprint: {
 		DisplayName: Blueprint: Magic Workshop
-		Tooltip: Oficina completa com uma rede do Magic Storage ja montada e conectada
+		Tooltip: Full workshop with a Magic Storage network already built and connected
+		Usage0: Click the ground: the shed rises from the targeted tile
+		Usage1: Every crafting station in the game, with no chests: everything lives in Magic Storage
+		Usage2: Ground floor with Storage Heart, storage, crafting, decrafting and environment accesses, and connected units
+		Usage3: The Crafting Access comes preloaded with every station
+		Usage4: Unit tier and count adjustable in the mod config
 	}
 
 	FlatlandBlueprint: {
 		DisplayName: Blueprint: Flatland
-		Tooltip: Aplaina uma faixa enorme de terreno onde voce clicar
+		Tooltip: Flattens a huge strip of terrain wherever you click
+		Usage0: Click the ground: the targeted line becomes a flat grass surface
+		Usage1: Removes everything above: blocks, trees, walls and liquids
+		Usage2: Fills the holes and valleys below with dirt
+		Usage3: Removed blocks vanish, they do not drop as items
 	}
 
 	ArenaBlueprint: {
 		DisplayName: Blueprint: Boss Arena
-		Tooltip: Arena para lutas contra chefes, com plataformas e todos os buffs de ambiente
+		Tooltip: Boss fight arena with platforms and every environment buff
+		Usage0: Click the ground: the arena rises from the targeted tile
+		Usage1: Asphalt floor and several layers of platforms
+		Usage2: Campfires, heart lanterns, stars in a bottle and a honey pool
+		Usage3: Sunflower, crystal ball, ammo box, bewitching table, sharpening station, war table, cake, Bast statue and gnome
+		Usage4: Width, layers and spacing adjustable in the mod config
 	}
 
 	MansionBlueprint: {
 		DisplayName: Blueprint: Underground Mansion
-		Tooltip: Mansao de varios andares com quartos para NPCs
+		Tooltip: Multi-floor mansion with rooms for NPCs
+		Usage0: Click underground: the mansion rises from the targeted tile
+		Usage1: Floors of Dynasty rooms around a central hall with platforms
+		Usage2: Each room is an NPC home, with doors between rooms and to the hall
+		Usage3: A rope shaft leads from the roof to the surface
+		Usage4: Floors and rooms per side adjustable in the mod config
 	}
 
 	SpaceStationBlueprint: {
 		DisplayName: Blueprint: Space Station
-		Tooltip: Estacao espacial flutuante com modulo habitavel e paineis solares
+		Tooltip: Floating space station with a livable module and solar panels
+		Usage0: Click the sky: the station appears at the targeted tile, floating
+		Usage1: Livable meteorite central module with glass windows
+		Usage2: Walkways, solar panel arms, antenna and engine
+		Usage3: Looks best way up, in the space layer
 	}
 
 	HellBridgeBlueprint: {
 		DisplayName: Blueprint: Wall of Flesh Bridge
-		Tooltip: Tunel de batalha no submundo para enfrentar a Parede de Carne
+		Tooltip: Underworld battle tunnel for fighting the Wall of Flesh
+		Usage0: Click in the Underworld: a battle tunnel against the Wall of Flesh
+		Usage1: Asphalt floor, obsidian ceiling and sides sealed against lava
+		Usage2: Second row of platforms, campfires, heart lanterns and stars in a bottle
+		Usage3: Chests and altars in the way are preserved
+		Usage4: Width adjustable in the mod config
 	}
 
 	OasisBlueprint: {
 		DisplayName: Blueprint: Oasis
-		Tooltip: Lago com palmeiras, areia e pier
+		Tooltip: Lake with palm trees, sand and a pier
+		Usage0: Click the ground: an oasis appears at the targeted tile
+		Usage1: Bowl-shaped lake, sand, palm trees, pier and campfire
+		Usage2: Use in the desert to fish the oasis fish
 	}
 
 	ShimmerCaveBlueprint: {
 		DisplayName: Blueprint: Shimmer Cave
-		Tooltip: Caverna de aetherium com um lago de shimmer
+		Tooltip: Aetherium cave with a shimmer lake
+		Usage0: Click underground: a shimmer cave appears at the targeted tile
+		Usage1: Aetherium dome with a shimmer lake and a crystal bridge
+		Usage2: Aether torches and campfires and hanging shimmerflies
+		Usage3: A rope shaft leads up to the surface
+		Usage4: Careful: shimmer transforms items and makes you fall through the floor
 	}
 
 	SwordShrineBlueprint: {
 		DisplayName: Blueprint: Sword Shrine
-		Tooltip: Caverna com a espada encantada verdadeira na pedra
+		Tooltip: Cave with the real Enchanted Sword in the stone
+		Usage0: Click underground: a sword shrine appears centered on the targeted tile
+		Usage1: Grass cave with flowering vines, water and the sword mound
+		Usage2: The sword in the stone is the real one: break it to get the Enchanted Sword
+		Usage3: A rope shaft leads up to the surface
 	}
 
 	ArmoryBlueprint: {
 		DisplayName: Blueprint: Test Armory
-		Tooltip: Baus com todas as armas, ferramentas e municoes, separados por categoria
+		Tooltip: Chests with every weapon, tool and ammo, sorted by category
+		Switched: Armory: {0}
+		Current: Current armory: {0}
+		Usage0: Click the ground: a test armory rises from the targeted tile
+		Usage1: Everything in the game: weapons, tools and ammo sorted by category
+		Usage2: War Arts: chests in the categories of the coverage document, with the lists of each art
+		Usage3: Themed plan: one chest per material family, from the themed plan lists
+		Usage4: The chest name shows the category; each category uses a different chest type
+		Usage5: Ground floor with target dummies to test damage
+		Usage6: Right click cycles between the three armories
 	}
 
 	FarmBlueprint: {
 		DisplayName: Blueprint: Farms
-		Tooltip: As fazendas classicas do Terraria; clique direito troca qual sera construida
+		Tooltip: Terraria's classic farms; right click switches which one gets built
+		Switched: Farm: {0}
+		Current: Current farm: {0}
+		Usage0: Click the ground: the chosen farm rises from the targeted tile
+		Usage1: Mobs (AFK): spawn platforms, shallow lava, water candles and a safe cabin
+		Usage2: Herbs: the 7 herbs planted in the right pots, they grow in any biome
+		Usage3: Statues: slime, heart and star statues wired to timers
+		Usage4: Crystals: rows of pearlstone (use in the Hallow)
+		Usage5: Mushrooms: mushroom grass on mud, for the biome and truffle worms
+		Usage6: Right click switches the farm
 	}
 
 	BlueprintCrate: {
 		DisplayName: Blueprint Crate
-		Tooltip: Feita com um bloco de terra
+		Tooltip: Crafted from a dirt block
+		OpenHint: Right click to open: one of each House In A Click blueprint
 	}
 }
-
 Configs: {
 	HouseInAClickConfig: {
 		DisplayName: House In A Click
 
 		Headers: {
-			Casa: Casa
-			Oficina: Oficina
+			Casa: House
+			Oficina: Workshop
 			MagicStorage: Magic Storage
-			Terreno: Terreno plano
-			Arena: Arena de chefe
-			Mansao: Mansao subterranea
-			PonteSubmundo: Ponte da Parede de Carne
-			Arsenal: Arsenal de testes
-			Geral: Geral
+			Terreno: Flatland
+			Arena: Boss arena
+			Mansao: Underground mansion
+			PonteSubmundo: Wall of Flesh bridge
+			Arsenal: Test armory
+			Geral: General
 		}
 
 		HouseInteriorWidth: {
-			Label: Largura interna da casa
-			Tooltip: Quantidade de tiles do comodo, sem contar as paredes
+			Label: House interior width
+			Tooltip: Number of tiles in the room, not counting the walls
 		}
 
 		HouseInteriorHeight: {
-			Label: Altura interna da casa
-			Tooltip: Quantidade de tiles do comodo, sem contar piso e teto
+			Label: House interior height
+			Tooltip: Number of tiles in the room, not counting floor and ceiling
 		}
 
 		WorkshopRowWidth: {
-			Label: Largura de cada andar da oficina
-			Tooltip: Andares mais largos deixam o predio mais baixo
+			Label: Width of each workshop floor
+			Tooltip: Wider floors make the building shorter
 		}
 
 		WorkshopChests: {
-			Label: Bau ao lado de cada bancada
-			Tooltip: Desligue para uma oficina so com as estacoes
+			Label: Chest next to each station
+			Tooltip: Turn off for a workshop with only the stations
 		}
 
 		MagicStorageUnitTier: {
-			Label: Tier das unidades do Magic Storage
-			Tooltip: Tier das Storage Units que a oficina magica coloca
+			Label: Magic Storage unit tier
+			Tooltip: Tier of the Storage Units the magic workshop places
 		}
 
 		MagicStorageUnits: {
-			Label: Quantidade de unidades do Magic Storage
-			Tooltip: Limitada ao que cabe em duas fileiras no terreo da oficina magica
+			Label: Number of Magic Storage units
+			Tooltip: Limited to what fits in two rows on the magic workshop ground floor
 		}
 
 		FlatlandWidth: {
-			Label: Largura do terreno plano
-			Tooltip: Quantos tiles de largura sao aplainados
+			Label: Flatland width
+			Tooltip: How many tiles wide get flattened
 		}
 
 		FlatlandClearHeight: {
-			Label: Altura livre acima do terreno
-			Tooltip: Quantos tiles acima da superficie sao esvaziados
+			Label: Clear height above the terrain
+			Tooltip: How many tiles above the surface are cleared
 		}
 
 		FlatlandFillDepth: {
-			Label: Profundidade do aterro
-			Tooltip: Ate quantos tiles abaixo da superficie os buracos sao preenchidos com terra
+			Label: Fill depth
+			Tooltip: How many tiles below the surface holes are filled with dirt
 		}
 
 		ArenaWidth: {
-			Label: Largura da arena
-			Tooltip: Largura total em tiles
+			Label: Arena width
+			Tooltip: Total width in tiles
 		}
 
 		ArenaLayers: {
-			Label: Camadas de plataforma da arena
-			Tooltip: Quantas fileiras de plataforma acima do chao
+			Label: Arena platform layers
+			Tooltip: How many rows of platforms above the ground
 		}
 
 		ArenaLayerSpacing: {
-			Label: Espacamento entre camadas
-			Tooltip: Distancia vertical em tiles entre uma plataforma e a proxima
+			Label: Layer spacing
+			Tooltip: Vertical distance in tiles from one platform to the next
 		}
 
 		MansionFloors: {
-			Label: Andares da mansao
-			Tooltip: Quantos andares de quartos
+			Label: Mansion floors
+			Tooltip: How many floors of rooms
 		}
 
 		MansionRoomsPerSide: {
-			Label: Quartos de cada lado do salao
-			Tooltip: Cada andar tem esse numero de quartos a esquerda e a direita
+			Label: Rooms on each side of the hall
+			Tooltip: Each floor has this many rooms on the left and on the right
 		}
 
 		HellBridgeWidth: {
-			Label: Largura da ponte do submundo
-			Tooltip: Comprimento do tunel em tiles
+			Label: Underworld bridge width
+			Tooltip: Length of the tunnel in tiles
 		}
 
 		ArmoryChestsPerRow: {
-			Label: Baus por andar do arsenal
-			Tooltip: Mais baus por andar deixam o predio mais largo e mais baixo
+			Label: Chests per armory floor
+			Tooltip: More chests per floor make the building wider and shorter
 		}
 
 		ArmoryIncludeModded: {
-			Label: Incluir itens de outros mods no arsenal
-			Tooltip: Com mods grandes ativos isso pode gerar centenas de baus
+			Label: Include items from other mods in the armory
+			Tooltip: With large mods enabled this can produce hundreds of chests
 		}
 
 		DropClearedTiles: {
-			Label: Soltar os blocos removidos
-			Tooltip: Casa e oficinas. As construcoes grandes nunca soltam itens
+			Label: Drop removed blocks
+			Tooltip: House and workshops. Large builds never drop items
 		}
 
 		MaxBuildDistance: {
-			Label: Distancia maxima (multiplayer)
-			Tooltip: Limite em tiles entre o jogador e o ponto de construcao no servidor
+			Label: Max distance (multiplayer)
+			Tooltip: Limit in tiles between the player and the build point on the server
 		}
 	}
 
@@ -191,43 +263,283 @@ Configs: {
 		Tooltip: ""
 
 		Basic: {
-			Label: Basica
-			Tooltip: ""
+			Label: Basic
 		}
 
 		Demonite: {
-			Label: Demonita
-			Tooltip: ""
+			Label: Demonite
 		}
 
 		Crimtane: {
-			Label: Carmesim
-			Tooltip: ""
+			Label: Crimtane
 		}
 
 		Hellstone: {
-			Label: Pedra infernal
-			Tooltip: ""
+			Label: Hellstone
 		}
 
 		Hallowed: {
-			Label: Consagrada
-			Tooltip: ""
+			Label: Hallowed
 		}
 
 		BlueChlorophyte: {
-			Label: Clorofita azul
-			Tooltip: ""
+			Label: Blue Chlorophyte
 		}
 
 		Luminite: {
-			Label: Luminita
-			Tooltip: ""
+			Label: Luminite
 		}
 
 		Terra: {
 			Label: Terra
-			Tooltip: ""
 		}
 	}
+}
+Messages: {
+	TooFar: Too far away to build there.
+	UnknownStructure: Unknown structure.
+	AreaBlocked: There is a chest, dresser, altar or Magic Storage piece in the area. Pick another spot.
+	Preserved: " {0} chest or altar tiles were preserved."
+	PreservedOnPath: " {0} chest or altar tiles along the way were preserved."
+
+	Arena: {
+		NoSpace: There is no room for the arena here. Try somewhere farther from the world edges and the sky.
+		Done: Arena ready: {0} wide, {1} platform layers, {2} campfires, {3} heart lanterns, {4} stars in a bottle, {5} buff stations and a honey pool.
+	}
+
+	Armory: {
+		TooClose: Too close to the world edge for the armory.
+		NoRoom: The world has no room for {0} more chests.
+		Done: Armory ({0}) ready: {1} of {2} items in {3} chests, {4} categories, {5} target dummies. Hover over a chest to see its category.
+		Unresolved: " Could not find {0} listed items: {1}."
+		NameWarArts: War Arts
+		NameThemed: Themed plan
+		NameAll: Everything in the game
+	}
+
+	Farm: {
+		TooClose: Too close to the world edge for the farm.
+		Done: "{0} farm ready: {1}"
+
+		Name: {
+			Mobs: Mobs (AFK)
+			Herbs: Herbs
+			Statues: Statues
+			Crystals: Crystals
+			Mushrooms: Mushrooms
+			Default: Farm
+		}
+
+		Detail: {
+			Mobs: "{0} spawn platform tiles, shallow lava on {1} tiles (drops survive), {2} water candles and an AFK cabin with a chair."
+			Herbs: "{0} saplings in {1} planter boxes, all 7 herbs in the game (they grow in any biome in the right pot)."
+			Statues: "{0} statues wired with {1} tiles of red wire to 1 second timers. Right click the timer to turn it on."
+			Crystals: "{0} rows with {1} pearlstone blocks. Crystals only spawn in the Hallow."
+			MushroomsEnough: "{0} rows with {1} mushroom grass blocks on mud, enough to form the biome."
+			Mushrooms: "{0} rows with {1} mushroom grass blocks on mud."
+		}
+	}
+
+	Flatland: {
+		TooClose: Too close to the world edge to flatten here.
+		Done: Flatland ready: {0} tiles wide, {1} clear height, {2} tiles filled.
+	}
+
+	HellBridge: {
+		TooClose: Too close to the world edge for the bridge.
+		Done: Wall of Flesh bridge ready: {0} tiles, {1} campfires, {2} heart lanterns, {3} stars in a bottle.
+		Hint: " Tip: it was made for the Underworld."
+	}
+
+	House: {
+		TooClose: Too close to the world edge to build here.
+		Blocked: There is a chest, dresser, altar or Magic Storage piece in the way. Pick another spot.
+		Valid: House ({0}) ready! The room passed the housing check ({1} doors).
+		InvalidHousing: House ({0}) built, but the housing check failed. See if something is blocking the walls.
+		NoDoors: House ({0}) built, but the doors did not fit. Check the entrances.
+	}
+
+	Mansion: {
+		TooClose: Too close to the world edge for the mansion.
+		Done: Mansion ready: {0} floors, {1} rooms ({2} valid for NPCs), {3} doors, {4} tile access shaft.
+	}
+
+	Oasis: {
+		TooClose: Too close to the world edge for the oasis.
+		Done: Oasis ready: lake with {0} water tiles, {1} palm trees, pier{2}.
+		AndCampfire: " and campfire"
+	}
+
+	Shimmer: {
+		TooClose: Too close to the world edge for the cave.
+		Done: Shimmer cave ready: {0} shimmer tiles, crystal bridge, {1} lights, {2} tile access shaft. Careful: shimmer transforms items and makes you fall through the floor.
+	}
+
+	Space: {
+		TooClose: Too close to the world edge for the station.
+		DoneValid: Space station ready: central module livable, {0} doors, {1} solar panels.
+		DoneInvalid: Space station ready: central module built, but the housing check failed, {0} doors, {1} solar panels.
+		Hint: " Tip: it looks best in space, way up in the sky."
+	}
+
+	Shrine: {
+		TooClose: Too close to the world edge for the shrine.
+		Done: Shrine ready: Enchanted Sword on the mound, {0} water tiles, {1} vines, {2} tile access shaft.
+		NoSword: Shrine built, but the sword did not fit on the mound.
+	}
+
+	Workshop: {
+		NeedsMagicStorage: The Magic Storage mod must be enabled for the magic workshop.
+		NoSpace: There is no room for the workshop here. Try somewhere farther from the world edges and the sky.
+		DoneMagic: Magic workshop ready: {0} stations on {1} floors. {2}
+		Done: Workshop ready: {0} stations and {1} chests on {2} floors.
+		Failed: " {0} stations did not fit."
+		Storage: Magic Storage: {0} {1} units
+		StorageLoaded: , {0} stations loaded into the Crafting Access.
+		StorageNotLoaded: , but could not load the stations into the Crafting Access.
+		StorageMissing: " {0} pieces did not fit."
+	}
+}
+Themes: {
+	Forest: Forest
+	Snow: Snow
+	Desert: Desert
+	Jungle: Jungle
+	Ocean: Ocean
+	Mushroom: Mushroom
+	Corruption: Corruption
+	Crimson: Crimson
+	Hallow: Hallow
+	Underworld: Underworld
+	Sky: Sky
+	Granite: Granite
+	Marble: Marble
+	Dungeon: Dungeon
+	Aether: Aether
+	Meteorite: Meteorite
+	Dynasty: Dynasty
+}
+Chests: {
+	AmmoPrefix: "Ammo "
+	Madeiras: Woods
+	Cactos: Cactus
+	CobreEEstanho: Copper & Tin
+	FerroEChumbo: Iron & Lead
+	PrataETungstenio: Silver & Tungsten
+	OuroEPlatina: Gold & Platinum
+	CajadosDeGema: Gem Staves
+	Meteorito: Meteorite
+	Cristal: Crystal
+	DemonitaEEscama: Demonite & Scale
+	CarmimETecido: Crimtane & Tissue
+	Hellstone: Hellstone
+	Selva: Jungle
+	Abelha: Bee
+	OssoEMasmorra: Bone & Dungeon
+	Gelo: Ice
+	DesertoEFossil: Desert & Fossil
+	Ceu: Sky
+	OrbeECoracao: Orb & Heart
+	CobaltoEPaladio: Cobalt & Palladium
+	MithrilEOricalco: Mithril & Orichalcum
+	AdamantiteETitan: Adamantite & Titan.
+	Consagrado: Hallowed
+	Clorofita: Chlorophyte
+	AlmasDaLuz: Souls of Light
+	AlmasDaNoite: Souls of Night
+	AlmasPoderVisao: Mech Souls
+	Espectro: Spectre
+	Mimicos: Mimics
+	Solar: Solar
+	Vortex: Vortex
+	Nebulosa: Nebula
+	PoeiraEstelar: Stardust
+	Duende: Goblin
+	Pirata: Pirate
+	LuaDeAbobora: Pumpkin Moon
+	LuaGelada: Frost Moon
+	Marciano: Martian
+	ExercitoAntigo: Old One's Army
+	EclipseSolar: Solar Eclipse
+	LuaDeSangue: Blood Moon
+	ChefesPreHardmode: Pre-HM Bosses
+	Plantera: Plantera
+	Golem: Golem
+	DuqueFishron: Duke Fishron
+	Imperatriz: Empress
+	SenhorDaLua: Moon Lord
+	Marinho: Marine
+	ShroomiteECogumelo: Shroomite
+	Besouro: Beetle
+	Ioios: Yoyos
+	FerrHellstone: Tools: Hellstone
+	FerrConsagradas: Tools: Hallowed
+	FerrOuroPlatina: Tools: Gold/Plat
+	FerrEspectrais: Tools: Spectre
+	FerrLuminita: Tools: Luminite
+	FerrClorofita: Tools: Chlorophyte
+	FerrCobreATungst: Tools: Cu-Tungsten
+	VarasDePesca: Fishing Rods
+	GLancas: G Spears
+	GEspadasCurtas: G Shortswords
+	GEspadasLongas: G Broadswords
+	GIoios: G Yoyos
+	GManguais: G Flails
+	GBumerangues: G Boomerangs
+	GArcos: G Bows
+	GMetralhadoras: G Machine Guns
+	GLancaFoguetes: G Rocket Launch.
+	GCajadosMagicos: G Magic Staves
+	GLivrosDeMagia: G Spell Books
+	GInvocacao: G Summons
+	GChicotes: G Whips
+	GPicaretas: G Pickaxes
+	GMachados: G Axes
+	GMartelos: G Hammers
+	GBrocas: G Drills
+	GRedes: G Nets
+	GVarasDePesca: G Fishing Rods
+	GMunicEspecial: G Special Ammo
+	GArremesso: G Thrown
+	GBombas: G Bombs
+	GSemMunicao: G No Ammo
+	XEspadas: X Swords
+	XLancasECorrent: X Spears/Chains
+	XADistancia: X Ranged
+	XMunicEspecial: X Special Ammo
+	XArremesso: X Thrown
+	XSemMunicao: X No Ammo
+	FBalaLenta: F Slow Bullets
+	FMagiaCanaliz: F Channeled Magic
+	FMagiaSemGrafic: F Hidden Magic
+	FSentinelas: F Sentries
+	SEspadas: S Swords
+	SIoios: S Yoyos
+	SManguais: S Flails
+	SBumerangues: S Boomerangs
+	SArcos: S Bows
+	SArmasDeFogo: S Firearms
+	SMagicas: S Magic
+	SInvocacao: S Summons
+	SChicotes: S Whips
+	SFerramentas: S Tools
+	Emblemas: Emblems
+	CorpoACorpo: Melee
+	Lancas: Spears
+	Arcos: Bows
+	ArmasDeFogo: Firearms
+	Lancadores: Launchers
+	LongoAlcance: Long Range
+	Magia: Magic
+	Lacaios: Minions
+	Sentinelas: Sentries
+	Chicotes: Whips
+	Arremessaveis: Throwables
+	OutrasArmas: Other Weapons
+	Picaretas: Pickaxes
+	MarteloMachados: Hamaxes
+	Machados: Axes
+	Martelos: Hammers
+	Ganchos: Hooks
+	Municao: Ammo
 }

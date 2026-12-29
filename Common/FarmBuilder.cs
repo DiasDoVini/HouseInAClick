@@ -26,12 +26,12 @@ namespace HouseInAClick.Common
 		private const byte ThinLava = 40;
 
 		public static string NameOf(FarmKind kind) => kind switch {
-			FarmKind.Mobs => "Mobs (AFK)",
-			FarmKind.Herbs => "Ervas",
-			FarmKind.Statues => "Estatuas",
-			FarmKind.Crystals => "Cristais",
-			FarmKind.Mushrooms => "Cogumelos",
-			_ => "Fazenda"
+			FarmKind.Mobs => Loc.T("Messages.Farm.Name.Mobs"),
+			FarmKind.Herbs => Loc.T("Messages.Farm.Name.Herbs"),
+			FarmKind.Statues => Loc.T("Messages.Farm.Name.Statues"),
+			FarmKind.Crystals => Loc.T("Messages.Farm.Name.Crystals"),
+			FarmKind.Mushrooms => Loc.T("Messages.Farm.Name.Mushrooms"),
+			_ => Loc.T("Messages.Farm.Name.Default")
 		};
 
 		private static (int Width, int Height, BiomeTheme Theme) Shape(FarmKind kind) => kind switch {
@@ -60,13 +60,13 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para a fazenda.";
+				message = Loc.T("Messages.Farm.TooClose");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.";
+				message = Loc.T("Messages.AreaBlocked");
 				return false;
 			}
 
@@ -94,7 +94,7 @@ namespace HouseInAClick.Common
 			BuildUtils.FrameArea(area.X, area.Y, area.Width, area.Height);
 			BuildUtils.SyncArea(area.X - 1, area.Y - 1, area.Width + 2, area.Height + 2);
 
-			message = $"Fazenda de {NameOf(kind)} pronta: {detail}";
+			message = Loc.T("Messages.Farm.Done", NameOf(kind), detail);
 			return true;
 		}
 
@@ -160,8 +160,7 @@ namespace HouseInAClick.Common
 			// The water candle is a single tile, so tiles and candles are the same count.
 			int candles = candleTiles;
 
-			return $"{platforms} tiles de plataforma de spawn, lava rasa em {lava} tiles (as drops sobrevivem), "
-				+ $"{candles} velas d agua e cabine AFK com cadeira.";
+			return Loc.T("Messages.Farm.Detail.Mobs", platforms, lava, candles);
 		}
 
 		/// <summary>Places a water candle on a surface, falling back to a direct placement.</summary>
@@ -210,7 +209,7 @@ namespace HouseInAClick.Common
 				}
 			}
 
-			return $"{planted} mudas em {boxes} vasos, as 7 ervas do jogo (crescem em qualquer bioma no vaso certo).";
+			return Loc.T("Messages.Farm.Detail.Herbs", planted, boxes);
 		}
 
 		/// <summary>Statues wired to one second timers; the player still has to switch the timers on.</summary>
@@ -248,8 +247,7 @@ namespace HouseInAClick.Common
 				x = timerX + 5;
 			}
 
-			return $"{placed} estatuas ligadas por {wires} tiles de fio vermelho a temporizadores de 1 segundo. "
-				+ "Clique direito no temporizador para ligar.";
+			return Loc.T("Messages.Farm.Detail.Statues", placed, wires);
 		}
 
 		/// <summary>Rows of pearlstone with space above for crystal shards; only grows in the Hallow.</summary>
@@ -270,7 +268,7 @@ namespace HouseInAClick.Common
 				rows++;
 			}
 
-			return $"{rows} fileiras com {blocks} blocos de pedra perola. Os cristais so nascem no Consagrado.";
+			return Loc.T("Messages.Farm.Detail.Crystals", rows, blocks);
 		}
 
 		/// <summary>Mud topped with mushroom grass; enough of it to count as a glowing mushroom biome.</summary>
@@ -291,8 +289,7 @@ namespace HouseInAClick.Common
 				rows++;
 			}
 
-			return $"{rows} fileiras com {grass} blocos de grama de cogumelo sobre lama"
-				+ (grass >= 100 ? ", o suficiente para formar o bioma." : ".");
+			return Loc.T(grass >= 100 ? "Messages.Farm.Detail.MushroomsEnough" : "Messages.Farm.Detail.Mushrooms", rows, grass);
 		}
 	}
 }

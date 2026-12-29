@@ -15,13 +15,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no subsolo: um santuario da espada nasce com centro no tile apontado",
-			"Caverna de grama com trepadeiras floridas, agua e o monte da espada",
-			"A espada na pedra e a verdadeira: quebre para ganhar a Espada Encantada",
-			"Um poco com corda leva ate a superficie"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

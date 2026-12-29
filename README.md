@@ -12,6 +12,7 @@ click a point in the world and the structure appears there.
 - [Blueprint Crate](#blueprint-crate) and [The items](#the-items)
 - [How it works](#how-it-works)
 - [Configuration](#configuration)
+- [Language](#language)
 - [Multiplayer](#multiplayer)
 - [Repository structure](#repository-structure)
 - [Development](#development)
@@ -328,6 +329,13 @@ In the mods menu, under *Settings*:
 | Drop removed blocks | on | Turn off to erase terrain without it becoming items |
 | Maximum distance (multiplayer) | 200 | Limit between player and build point |
 
+## Language
+
+English (`en-US`) is the default. Portuguese (`pt-BR`) is included: switch it in Terraria under
+*Settings > Language* and the item names, tooltips, build messages, chest names and config labels follow.
+All texts, including the ones the code shows in game, live in `Localization/*.hjson` (read through
+`Common/Loc.cs`); to add a language, copy `en-US_Mods.HouseInAClick.hjson` and translate the values.
+
 ## Multiplayer
 
 The client only sends a request; **the server does the building**, validating the distance and
@@ -340,7 +348,7 @@ syncing the tiles back. This way chests and framing stay consistent for everyone
 | `HouseInAClick.cs` | Mod class; receives the build request packet (`BuildRequest`) |
 | `Content/Items/` | The blueprint items (code and `.png` icon), the `BlueprintItem` base and the `BlueprintCrate` |
 | `Common/` | Builders for each structure (`*Builder.cs`), armory catalogs, themes, utilities, configuration, Magic Storage bridge, area preview and self-test |
-| `Localization/` | Texts in `en-US` and `pt-BR` (`.hjson`) |
+| `Localization/` | Texts in `en-US` (default) and `pt-BR` (`.hjson`) |
 | `build.txt` | Mod metadata (author, version, name, side) |
 | `description.txt` | Mod description |
 

@@ -74,7 +74,7 @@ namespace HouseInAClick.Common
 				case StructureKind.Farm:
 					return FarmBuilder.TryBuild((FarmKind)variant, x, y, out message);
 				default:
-					message = "Construcao desconhecida.";
+					message = Loc.T("Messages.UnknownStructure");
 					return false;
 			}
 		}
