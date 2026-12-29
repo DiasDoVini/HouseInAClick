@@ -53,7 +53,7 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Nao ha espaco para a arena aqui. Tente mais longe das bordas e do ceu.";
+				message = Loc.T("Messages.Arena.NoSpace");
 				return false;
 			}
 
@@ -175,10 +175,9 @@ namespace HouseInAClick.Common
 
 			BuildUtils.SyncArea(area.X - 1, area.Y - 1, area.Width + 2, area.Height + 2);
 
-			message = $"Arena pronta: {area.Width} de largura, {layers} camadas de plataforma, {campfires} fogueiras, "
-				+ $"{hearts} lanternas de coracao, {stars} estrelas na garrafa, {stations} estacoes de buff e piscina de mel.";
+			message = Loc.T("Messages.Arena.Done", area.Width, layers, campfires, hearts, stars, stations);
 			if (preserved > 0)
-				message += $" {preserved} tiles de baus ou altares foram preservados.";
+				message += Loc.T("Messages.Preserved", preserved);
 			return true;
 		}
 

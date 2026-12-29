@@ -30,13 +30,13 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para o oasis.";
+				message = Loc.T("Messages.Oasis.TooClose");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.";
+				message = Loc.T("Messages.AreaBlocked");
 				return false;
 			}
 
@@ -110,7 +110,7 @@ namespace HouseInAClick.Common
 
 			BuildUtils.SyncArea(area.X - 1, area.Y - 1, area.Width + 2, area.Height + 2);
 
-			message = $"Oasis pronto: lago com {water} tiles de agua, {palms} palmeiras, pier{(campfire ? " e fogueira" : "")}.";
+			message = Loc.T("Messages.Oasis.Done", water, palms, campfire ? Loc.T("Messages.Oasis.AndCampfire") : "");
 			return true;
 		}
 	}

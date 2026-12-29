@@ -27,14 +27,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override Terraria.Audio.SoundStyle BuildSound => SoundID.Item4;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no chao: o galpao sobe a partir do tile apontado",
-			"Todas as bancadas do jogo, sem baus: tudo fica no Magic Storage",
-			"Terreo com Storage Heart, acessos de armazenamento, criacao, descriacao e ambiente, e unidades ja conectadas",
-			"A Crafting Access ja vem carregada com todas as bancadas",
-			"Tier e quantidade de unidades ajustaveis na configuracao do mod"
-		};
-
 		public override void AddRecipes()
 		{
 			Recipe recipe = CreateRecipe()

@@ -54,7 +54,7 @@ namespace HouseInAClick.Common
 			Vector2 target = new(tileX * 16 + 8, tileY * 16 + 8);
 			if (Vector2.DistanceSquared(player.Center, target) > limit * limit)
 			{
-				Feedback("Longe demais para construir ai.", new Color(255, 120, 120), whoAmI);
+				Feedback(Loc.T("Messages.TooFar"), new Color(255, 120, 120), whoAmI);
 				return;
 			}
 

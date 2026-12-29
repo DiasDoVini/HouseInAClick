@@ -1,4 +1,9 @@
-House In A Click adiciona dois itens de construcao instantanea:
+House In A Click adds instant-build blueprint items. Hold a blueprint, click a spot in the world and the structure appears there:
 
-- Planta: Casa Aconchegante - constroi uma casa fechada, mobiliada e valida como moradia de NPC no ponto onde voce clicar.
-- Planta: Oficina Completa - constroi um galpao de varios andares com todas as bancadas de criacao e processamento do jogo, cada uma com um bau do lado.
+- Blueprint: Cozy House - a closed, furnished house that passes the NPC housing check.
+- Blueprint: Biome House - a livable house themed after each biome (right click switches the theme).
+- Blueprint: Full Workshop - a multi-floor shed with every crafting and processing station in the game, each with a chest next to it.
+- Blueprint: Magic Workshop - the workshop with a Magic Storage network already built and connected (requires Magic Storage).
+- Blueprint: Flatland, Boss Arena, Underground Mansion, Space Station, Wall of Flesh Bridge, Oasis, Shimmer Cave, Sword Shrine, Test Armory and Farms.
+
+Sizes and options are adjustable in the mod config. English is the default language; Portuguese (pt-BR) is also included.

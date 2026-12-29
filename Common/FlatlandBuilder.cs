@@ -34,7 +34,7 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para aplainar aqui.";
+				message = Loc.T("Messages.Flatland.TooClose");
 				return false;
 			}
 
@@ -65,9 +65,9 @@ namespace HouseInAClick.Common
 			BuildUtils.FrameArea(area.X, area.Y, area.Width, area.Height);
 			BuildUtils.SyncArea(area.X - 1, area.Y - 1, area.Width + 2, area.Height + 2);
 
-			message = $"Terreno plano pronto: {area.Width} tiles de largura, {clear} de altura livre, {filled} tiles aterrados.";
+			message = Loc.T("Messages.Flatland.Done", area.Width, clear, filled);
 			if (preserved > 0)
-				message += $" {preserved} tiles de baus ou altares foram preservados.";
+				message += Loc.T("Messages.Preserved", preserved);
 			return true;
 		}
 	}

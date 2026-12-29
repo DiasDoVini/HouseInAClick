@@ -14,13 +14,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override Terraria.Audio.SoundStyle BuildSound => SoundID.Item14;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no chao: a linha apontada vira uma superficie plana de grama",
-			"Remove tudo acima: blocos, arvores, paredes e liquidos",
-			"Aterra os buracos e vales abaixo com terra",
-			"Os blocos removidos somem, nao viram item"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

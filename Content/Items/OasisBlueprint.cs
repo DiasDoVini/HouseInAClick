@@ -15,12 +15,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no chao: um oasis nasce no tile apontado",
-			"Lago em forma de tigela, areia, palmeiras, pier e fogueira",
-			"Use no deserto para pescar os peixes do oasis"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

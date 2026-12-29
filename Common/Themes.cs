@@ -54,24 +54,24 @@ namespace HouseInAClick.Common
 		public const int BiomeHouseCount = (int)BiomeTheme.Aether + 1;
 
 		public static Theme Get(BiomeTheme theme) => theme switch {
-			BiomeTheme.Forest => Set("Floresta", ItemID.LivingWoodWall, "LivingWood", ItemID.Torch, blockTile: TileID.LivingWood),
-			BiomeTheme.Snow => Set("Neve", ItemID.BorealWoodWall, "BorealWood", ItemID.IceTorch, blockItem: ItemID.BorealWood),
-			BiomeTheme.Desert => Set("Deserto", ItemID.SandstoneBrickWall, "Sandstone", ItemID.DesertTorch, blockItem: ItemID.SandstoneBrick),
-			BiomeTheme.Jungle => Set("Selva", ItemID.RichMahoganyWall, "RichMahogany", ItemID.JungleTorch, blockItem: ItemID.RichMahogany),
-			BiomeTheme.Ocean => Set("Oceano", ItemID.PalmWoodWall, "Coral", ItemID.CoralTorch, blockItem: ItemID.PalmWood),
-			BiomeTheme.Mushroom => Set("Cogumelo", ItemID.MushroomWall, "Mushroom", ItemID.MushroomTorch, blockTile: TileID.MushroomBlock),
-			BiomeTheme.Corruption => Set("Corrupcao", ItemID.EbonwoodWall, "Ebonwood", ItemID.CorruptTorch, blockItem: ItemID.Ebonwood),
-			BiomeTheme.Crimson => Set("Carmesim", ItemID.ShadewoodWall, "Shadewood", ItemID.CrimsonTorch, blockItem: ItemID.Shadewood),
-			BiomeTheme.Hallow => Set("Consagrado", ItemID.PearlwoodWall, "Pearlwood", ItemID.HallowedTorch, blockItem: ItemID.Pearlwood),
-			BiomeTheme.Underworld => Set("Submundo", ItemID.ObsidianBrickWall, "Obsidian", ItemID.DemonTorch, blockItem: ItemID.ObsidianBrick),
-			BiomeTheme.Sky => Set("Ceu", ItemID.DiscWall, "Skyware", ItemID.Torch, blockItem: ItemID.SunplateBlock),
-			BiomeTheme.Granite => Set("Granito", ItemID.GraniteBlockWall, "Granite", ItemID.Torch, blockItem: ItemID.GraniteBlock),
-			BiomeTheme.Marble => Set("Marmore", ItemID.MarbleBlockWall, "Marble", ItemID.Torch, blockItem: ItemID.MarbleBlock),
-			BiomeTheme.Dungeon => Set("Masmorra", ItemID.BlueBrickWall, "BlueDungeon", ItemID.BoneTorch, blockItem: ItemID.BlueBrick),
+			BiomeTheme.Forest => Set("Forest", ItemID.LivingWoodWall, "LivingWood", ItemID.Torch, blockTile: TileID.LivingWood),
+			BiomeTheme.Snow => Set("Snow", ItemID.BorealWoodWall, "BorealWood", ItemID.IceTorch, blockItem: ItemID.BorealWood),
+			BiomeTheme.Desert => Set("Desert", ItemID.SandstoneBrickWall, "Sandstone", ItemID.DesertTorch, blockItem: ItemID.SandstoneBrick),
+			BiomeTheme.Jungle => Set("Jungle", ItemID.RichMahoganyWall, "RichMahogany", ItemID.JungleTorch, blockItem: ItemID.RichMahogany),
+			BiomeTheme.Ocean => Set("Ocean", ItemID.PalmWoodWall, "Coral", ItemID.CoralTorch, blockItem: ItemID.PalmWood),
+			BiomeTheme.Mushroom => Set("Mushroom", ItemID.MushroomWall, "Mushroom", ItemID.MushroomTorch, blockTile: TileID.MushroomBlock),
+			BiomeTheme.Corruption => Set("Corruption", ItemID.EbonwoodWall, "Ebonwood", ItemID.CorruptTorch, blockItem: ItemID.Ebonwood),
+			BiomeTheme.Crimson => Set("Crimson", ItemID.ShadewoodWall, "Shadewood", ItemID.CrimsonTorch, blockItem: ItemID.Shadewood),
+			BiomeTheme.Hallow => Set("Hallow", ItemID.PearlwoodWall, "Pearlwood", ItemID.HallowedTorch, blockItem: ItemID.Pearlwood),
+			BiomeTheme.Underworld => Set("Underworld", ItemID.ObsidianBrickWall, "Obsidian", ItemID.DemonTorch, blockItem: ItemID.ObsidianBrick),
+			BiomeTheme.Sky => Set("Sky", ItemID.DiscWall, "Skyware", ItemID.Torch, blockItem: ItemID.SunplateBlock),
+			BiomeTheme.Granite => Set("Granite", ItemID.GraniteBlockWall, "Granite", ItemID.Torch, blockItem: ItemID.GraniteBlock),
+			BiomeTheme.Marble => Set("Marble", ItemID.MarbleBlockWall, "Marble", ItemID.Torch, blockItem: ItemID.MarbleBlock),
+			BiomeTheme.Dungeon => Set("Dungeon", ItemID.BlueBrickWall, "BlueDungeon", ItemID.BoneTorch, blockItem: ItemID.BlueBrick),
 			BiomeTheme.Aether => Set("Aether", ItemID.ShimmerBrickWall, "Crystal", ItemID.ShimmerTorch, blockItem: ItemID.ShimmerBrick),
-			BiomeTheme.Meteorite => Set("Meteorito", ItemID.MeteoriteBrickWall, "Meteorite", ItemID.UltrabrightTorch, blockItem: ItemID.MeteoriteBrick),
-			BiomeTheme.Dynasty => Set("Dinastia", ItemID.WhiteDynastyWall, "Dynasty", ItemID.Torch, blockItem: ItemID.DynastyWood),
-			_ => Set("Floresta", ItemID.LivingWoodWall, "LivingWood", ItemID.Torch, blockTile: TileID.LivingWood)
+			BiomeTheme.Meteorite => Set("Meteorite", ItemID.MeteoriteBrickWall, "Meteorite", ItemID.UltrabrightTorch, blockItem: ItemID.MeteoriteBrick),
+			BiomeTheme.Dynasty => Set("Dynasty", ItemID.WhiteDynastyWall, "Dynasty", ItemID.Torch, blockItem: ItemID.DynastyWood),
+			_ => Set("Forest", ItemID.LivingWoodWall, "LivingWood", ItemID.Torch, blockTile: TileID.LivingWood)
 		};
 
 		/// <summary>Picks the theme for where the player stands; the rarest zones win ties.</summary>
@@ -98,7 +98,7 @@ namespace HouseInAClick.Common
 		private static Theme Set(string name, int wallItem, string furniture, int torch, int blockItem = 0, ushort blockTile = 0)
 		{
 			return new Theme {
-				Name = name,
+				Name = Loc.T("Themes." + name),
 				BlockItem = blockItem,
 				BlockTile = blockTile,
 				WallItem = wallItem,

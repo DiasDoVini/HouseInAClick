@@ -15,14 +15,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no subsolo: uma caverna de shimmer nasce no tile apontado",
-			"Cupula de aetherium com lago de shimmer e ponte de cristal",
-			"Tochas e fogueiras de aether e shimmerflies penduradas",
-			"Um poco com corda leva ate a superficie",
-			"Cuidado: o shimmer transforma itens e faz voce atravessar o chao"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

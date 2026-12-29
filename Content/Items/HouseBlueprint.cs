@@ -13,13 +13,6 @@ namespace HouseInAClick.Content.Items
 
 		public override byte GetVariant(Player player) => (byte)BiomeTheme.Marble;
 
-		protected override string[] UsageLines => new[] {
-			"Clique onde quiser: o piso da casa nasce no tile apontado",
-			"Marmore: portas dos dois lados, tochas, lustre, mesa, cadeira, bancada e cama",
-			"O tamanho ja atende a checagem de moradia de NPC",
-			"Tamanho do comodo ajustavel na configuracao do mod"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

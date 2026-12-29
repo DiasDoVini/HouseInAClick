@@ -1,372 +1,382 @@
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 # House In A Click
 
-Mod de tModLoader (1.4.4) com itens de construção instantânea. Você segura a planta,
-clica num ponto do mundo e a estrutura nasce ali.
+A tModLoader (1.4.4) mod with instant-build items. You hold the blueprint,
+click a point in the world and the structure appears there.
 
-## Sumário
+## Table of contents
 
-- [Pré-requisitos](#pré-requisitos)
-- [Instalação](#instalação)
-- [Caixa de Plantas](#caixa-de-plantas) e [Os itens](#os-itens)
-- [Como funciona](#como-funciona)
-- [Configuração](#configuração)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Blueprint Crate](#blueprint-crate) and [The items](#the-items)
+- [How it works](#how-it-works)
+- [Configuration](#configuration)
+- [Language](#language)
 - [Multiplayer](#multiplayer)
-- [Estrutura do repositório](#estrutura-do-repositório)
-- [Desenvolvimento](#desenvolvimento)
+- [Repository structure](#repository-structure)
+- [Development](#development)
 
-## Pré-requisitos
+## Prerequisites
 
-- Terraria com o [tModLoader](https://github.com/tModLoader/tModLoader) 1.4.4.
-- Opcional: o mod Magic Storage, necessário apenas para a Planta: Oficina Mágica.
-- Para compilar: .NET SDK 8 (`net8.0`) e o tModLoader instalado (o projeto importa o `tMLMod.targets` dele).
+- Terraria with [tModLoader](https://github.com/tModLoader/tModLoader) 1.4.4.
+- Optional: the Magic Storage mod, needed only for the Blueprint: Magic Workshop.
+- To build: .NET SDK 8 (`net8.0`) and tModLoader installed (the project imports its `tMLMod.targets`).
 
-## Instalação
+## Installation
 
-Compile o mod (veja [Desenvolvimento](#desenvolvimento)): o `dotnet build` gera o
-`HouseInAClick.tmod` na pasta `Mods` do tModLoader, e o mod aparece em *Workshop > Gerenciar Mods*.
-Ele é marcado como `side = Both`, então vale para cliente e servidor.
+Build the mod (see [Development](#development)): `dotnet build` generates
+`HouseInAClick.tmod` in tModLoader's `Mods` folder, and the mod shows up in *Workshop > Manage Mods*.
+It is marked `side = Both`, so it applies to client and server.
 
-## Caixa de Plantas
+## Blueprint Crate
 
-Feita com **1 bloco de terra**, em qualquer lugar. Clique direito para abrir: sai uma de cada
-planta do mod (a da Oficina Mágica só se o Magic Storage estiver ativo). Todas as plantas
-também têm receita própria.
+Made with **1 dirt block**, anywhere. Right-click to open: you get one of each
+blueprint in the mod (the Magic Workshop one only if Magic Storage is active). All blueprints
+also have their own recipe.
 
-## Os itens
+## The items
 
-| Planta | O que constrói | Onde clicar |
+| Blueprint | What it builds | Where to click |
 | --- | --- | --- |
-| Casa Aconchegante | Casa de mármore habitável | Onde quiser |
-| Casa do Bioma | Casa habitável no tema de 15 biomas | Onde quiser |
-| Oficina Completa | 35 bancadas, cada uma com baú | Chão livre |
-| Oficina Mágica | 35 bancadas + rede do Magic Storage | Chão livre |
-| Terreno Plano | Faixa enorme de terreno aplainado | Na altura do chão desejado |
-| Arena de Chefe | Plataformas e todos os buffs de ambiente | Chão livre |
-| Mansão Subterrânea | 12 quartos de NPC em 3 andares | Subsolo |
-| Estação Espacial | Módulo habitável flutuante com painéis solares | Céu |
-| Ponte da Parede de Carne | Túnel de batalha de 600 tiles | Submundo |
-| Oásis | Lago, palmeiras, píer | Deserto |
-| Caverna de Shimmer | Cúpula de aetherium com lago de shimmer | Subsolo |
-| Santuário da Espada | Caverna com a espada encantada verdadeira | Subsolo |
-| Arsenal de Testes | Baús com todas as armas e ferramentas, por categoria | Chão livre |
-| Fazendas | Mobs AFK, ervas, estátuas, cristais ou cogumelos | Chão livre |
+| Cozy House | Livable marble house | Anywhere |
+| Biome House | Livable house in a theme of 15 biomes | Anywhere |
+| Complete Workshop | 35 crafting stations, each with a chest | Free ground |
+| Magic Workshop | 35 stations + Magic Storage network | Free ground |
+| Flatland | Huge strip of flattened terrain | At the desired ground height |
+| Boss Arena | Platforms and all ambient buffs | Free ground |
+| Underground Mansion | 12 NPC rooms on 3 floors | Underground |
+| Space Station | Floating livable module with solar panels | Sky |
+| Wall of Flesh Bridge | 600-tile battle tunnel | Underworld |
+| Oasis | Lake, palm trees, pier | Desert |
+| Shimmer Cave | Aetherium dome with a shimmer lake | Underground |
+| Sword Shrine | Cave with the true enchanted sword | Underground |
+| Test Armory | Chests with all weapons and tools, by category | Free ground |
+| Farms | AFK mobs, herbs, statues, crystals or mushrooms | Free ground |
 
-### Planta: Arsenal de Testes (`ArmoryBlueprint`)
+### Blueprint: Test Armory (`ArmoryBlueprint`)
 
-**Clique direito alterna entre três arsenais** (tudo do jogo, Artes da Guerra e plano temático).
+**Right-click switches between three armories** (everything in the game, Arts of War and the theme plan).
 
-#### Modo 1: tudo do jogo
+#### Mode 1: everything in the game
 
-Prédio de granito com **baús contendo todas as armas, ferramentas e munições do jogo**,
-separados por categoria. Cada baú leva o **nome da categoria** (aparece ao passar o mouse) e
-cada categoria usa um **tipo de baú diferente**. O térreo é um estande com **bonecos de treino**
-para testar dano na hora.
+Granite building with **chests containing all the weapons, tools and ammunition in the game**,
+separated by category. Each chest carries the **category name** (shown on mouse hover) and
+each category uses a **different chest type**. The ground floor is a range with **target dummies**
+to test damage right away.
 
-A classificação sai das propriedades do próprio item, não de uma lista fixa: poder de picareta,
-machado, martelo e pesca; munição usada; projétil de gancho; e o tipo de dano. Com os números
-do teste, num mundo sem outros mods:
+Classification comes from the item's own properties, not from a fixed list: pickaxe,
+axe, hammer and fishing power; ammunition used; grappling hook projectile; and damage type. With the
+test numbers, in a world without other mods:
 
-| Categoria | Itens | Categoria | Itens |
+| Category | Items | Category | Items |
 | --- | --- | --- | --- |
-| Corpo a corpo | 146 | Arremessáveis | 24 |
-| Magia | 75 | Machados | 28 |
-| Munição | 60 | Martelos | 23 |
-| Picaretas e brocas | 44 | Ioiôs | 21 |
-| Arcos | 40 | Lacaios | 21 |
-| Ganchos | 27 | Lanças | 20 |
-| Armas de fogo | 24 | Sentinelas | 17 |
-| Longo alcance | 21 | Varas de pesca | 11 |
-| Chicotes | 9 | Martelo-machados | 9 |
-| Lançadores | 7 | | |
+| Melee | 146 | Throwables | 24 |
+| Magic | 75 | Axes | 28 |
+| Ammunition | 60 | Hammers | 23 |
+| Pickaxes and drills | 44 | Yoyos | 21 |
+| Bows | 40 | Minions | 21 |
+| Hooks | 27 | Spears | 20 |
+| Firearms | 24 | Sentries | 17 |
+| Long range | 21 | Fishing rods | 11 |
+| Whips | 9 | Hamaxes | 9 |
+| Launchers | 7 | | |
 
-Total: **627 itens em 25 baús**, munição já com o estoque cheio. Na configuração dá para
-**incluir itens de outros mods** (desligado por padrão, porque com mods grandes isso vira
-centenas de baús).
+Total: **627 items in 25 chests**, with ammunition already at full stock. In the configuration you can
+**include items from other mods** (off by default, because with large mods this becomes
+hundreds of chests).
 
-#### Modo 2: Artes da Guerra
+#### Mode 2: Arts of War
 
-Baús nas categorias do documento de cobertura do mod Artes da Guerra (Dynamics Improvements),
-na mesma ordem do texto, com prefixo no nome do baú:
+Chests in the categories of the coverage document of the Arts of War mod (Dynamics Improvements),
+in the same order as the text, with a prefix in the chest name:
 
-- **G** — as 23 classes das artes genéricas, preenchidas pela mesma condição que a arte usa
-  (lista de lanças, estilo de uso, ioiô, `aiStyle` do projétil para mangual e bumerangue, munição,
-  poder de picareta/machado/martelo, canalização, e por aí);
-- **X** — as 6 listas de artes exclusivas, item a item;
-- **F** — as 4 lacunas de cobertura: bala lenta, magia canalizada, magia com `noUseGraphic` e sentinelas;
-- **S** — as 10 listas de exclusivas sugeridas;
-- **Emblemas** — Emblema de Guerra e Medalhão de Debug, procurados em todos os mods carregados.
+- **G** — the 23 classes of generic arts, filled by the same condition the art uses
+  (spear list, use style, yoyo, projectile `aiStyle` for flail and boomerang, ammunition,
+  pickaxe/axe/hammer power, channeling, and so on);
+- **X** — the 6 lists of exclusive arts, item by item;
+- **F** — the 4 coverage gaps: slow bullet, channeled magic, magic with `noUseGraphic` and sentries;
+- **S** — the 10 lists of suggested exclusives;
+- **Emblems** — War Emblem and Debug Medallion, searched across all loaded mods.
 
-**Munição ao lado da arma.** Depois de cada baú de armas vem um baú `Mun ...` com o que aquelas
-armas consomem: areia para a arma de areia, estrelas para o canhão de estrelas, dardos, gel,
-pregos, estacas, solução, balas, flechas, foguetes, e isca para as varas de pesca. O código lê a
-munição de cada arma do baú, então nada é escrito à mão. Se um par arma/munição não couber no fim
-da fileira, os dois descem juntos para o andar seguinte. Munição comum aparece repetida ao lado de
-cada grupo que usa, de propósito. As moedas (munição da Coin Gun) vêm com 100 de cada, não com a
-pilha cheia.
+**Ammunition next to the weapon.** After each weapon chest comes an `Ammo ...` chest with what those
+weapons consume: sand for the sand gun, stars for the star cannon, darts, gel,
+nails, stakes, solution, bullets, arrows, rockets, and bait for the fishing rods. The code reads the
+ammunition of each weapon from the chest, so nothing is written by hand. If a weapon/ammunition pair doesn't fit at the end
+of the row, both move down together to the next floor. Common ammunition appears repeated next to
+each group that uses it, on purpose. Coins (the Coin Gun's ammunition) come with 100 of each, not with the full
+stack.
 
-Com o Dynamics Improvements ativo: **1023 itens em 59 baús, 54 categorias**, nenhum item do
-documento faltando, nenhum nome sem resolver e nenhuma arma sem a munição dela.
+With Dynamics Improvements active: **1023 items in 59 chests, 54 categories**, no item from the
+document missing, no unresolved name and no weapon without its ammunition.
 
-Os itens nomeados são resolvidos por **nome interno**, que não muda com o idioma do jogo (e o
-nome interno raramente é o nome exibido: Kaleidoscope é `RainbowWhip`, Eventide é
-`FairyQueenRangedItem`, Blade Staff é `Smolstar`). Se algum nome não resolver, a mensagem no chat
-diz quais são, em vez de sumir em silêncio.
+Named items are resolved by **internal name**, which doesn't change with the game's language (and the
+internal name is rarely the displayed name: Kaleidoscope is `RainbowWhip`, Eventide is
+`FairyQueenRangedItem`, Blade Staff is `Smolstar`). If a name doesn't resolve, the chat message
+says which ones, instead of disappearing silently.
 
-#### Modo 3: plano temático
+#### Mode 3: theme plan
 
-Um baú por **família de material**, na ordem do plano temático: pré-hardmode (madeiras, cactos,
-cobre/estanho, ferro/chumbo, prata/tungstênio, ouro/platina, cajados de gema, meteorito, cristal,
-demonita, carmim, hellstone, selva, abelha, osso/masmorra, gelo, deserto, céu, orbe/coração),
-hardmode e almas (cobalto/paládio, mithril/oricalco, adamantite/titânio, consagrado, clorofita,
-almas da luz/noite/poder, espectro, mímicos, os quatro fragmentos lunares), eventos e chefes
-(duende, pirata, lua de abóbora, lua gelada, marciano, Exército Antigo, eclipse solar, lua de
-sangue, chefes pré-hardmode, Plantera, Golem, Fishron, Imperatriz, Senhor da Lua), as famílias sem
-lista própria (marinho, shroomite, besouro), todos os ioiôs, e as **7 famílias de ferramenta** da
-seção 7 mais as varas de pesca.
+One chest per **material family**, in the order of the theme plan: pre-hardmode (woods, cacti,
+copper/tin, iron/lead, silver/tungsten, gold/platinum, gem staves, meteorite, crystal,
+demonite, crimtane, hellstone, jungle, bee, bone/dungeon, ice, desert, sky, orb/heart),
+hardmode and souls (cobalt/palladium, mithril/orichalcum, adamantite/titanium, hallowed, chlorophyte,
+souls of light/night/might, spectre, mimics, the four lunar fragments), events and bosses
+(goblin, pirate, pumpkin moon, frost moon, martian, Old One's Army, solar eclipse, blood
+moon, pre-hardmode bosses, Plantera, Golem, Fishron, Empress, Moon Lord), the families without
+their own list (marine, shroomite, beetle), all yoyos, and the **7 tool families** from
+section 7 plus the fishing rods.
 
-Com a mesma regra de munição ao lado da arma. Verificado: **96 categorias, 97 baús**, nenhum item
-do plano faltando, nenhum nome sem resolver e nenhuma arma sem munição.
+With the same ammunition-next-to-the-weapon rule. Verified: **96 categories, 97 chests**, no item
+from the plan missing, no unresolved name and no weapon without ammunition.
 
-### Planta: Fazendas (`FarmBlueprint`)
+### Blueprint: Farms (`FarmBlueprint`)
 
-Um item só, **clique direito troca qual fazenda** será construída:
+A single item, **right-click switches which farm** will be built:
 
-| Fazenda | O que tem |
+| Farm | What it has |
 | --- | --- |
-| Mobs (AFK) | Plataformas de spawn, lava rasa que mata mas não queima o loot, velas d'água e cabine segura com cadeira |
-| Ervas | As 7 ervas plantadas, cada uma no seu vaso, que faz crescer em qualquer bioma |
-| Estátuas | Estátuas de slime, coração e estrela ligadas por fio a temporizadores de 1 segundo |
-| Cristais | Fileiras de pedra-pérola para cristais (só nascem no Consagrado) |
-| Cogumelos | Grama de cogumelo sobre lama, o bastante para formar o bioma e atrair vermes trufa |
+| Mobs (AFK) | Spawn platforms, shallow lava that kills but doesn't burn the loot, water candles and a safe cabin with a chair |
+| Herbs | All 7 herbs planted, each in its own pot, which makes them grow in any biome |
+| Statues | Slime, heart and star statues wired to 1-second timers |
+| Crystals | Rows of pearlstone for crystals (they only spawn in the Hallow) |
+| Mushrooms | Mushroom grass over mud, enough to form the biome and attract truffle worms |
 
-Na farm de estátuas, os temporizadores nascem desligados: clique direito neles para começar.
+On the statue farm, the timers start off: right-click them to begin.
 
-### Planta: Casa do Bioma (`BiomeHouseBlueprint`)
+### Blueprint: Biome House (`BiomeHouseBlueprint`)
 
-Por padrão detecta o bioma onde você está e usa o conjunto de móveis dele: bloco, parede,
-porta, mesa, cadeira, bancada, cama, tochas do bioma e lustre. **Clique direito** alterna entre
-automático e um tema fixo; a escolha fica salva no item e aparece na dica.
+By default it detects the biome you are in and uses its furniture set: block, wall,
+door, table, chair, work bench, bed, biome torches and chandelier. **Right-click** switches between
+automatic and a fixed theme; the choice is saved on the item and shown in the tooltip.
 
-| Tema | Conjunto | Tocha |
+| Theme | Set | Torch |
 | --- | --- | --- |
-| Floresta | Madeira viva | Tocha |
-| Neve | Madeira boreal | Tocha de gelo |
-| Deserto | Arenito | Tocha do deserto |
-| Selva | Mogno | Tocha da selva |
-| Oceano | Coral, parede de palmeira | Tocha de coral |
-| Cogumelo | Cogumelo brilhante | Tocha de cogumelo |
-| Corrupção | Ébano | Tocha corrompida |
-| Carmesim | Madeira sombria | Tocha carmesim |
-| Consagrado | Pérola | Tocha consagrada |
-| Submundo | Obsidiana | Tocha demoníaca |
-| Céu | Skyware, placa solar | Tocha |
-| Granito | Granito | Tocha |
-| Mármore | Mármore | Tocha |
-| Masmorra | Masmorra azul | Tocha de osso |
-| Aether | Cristal, tijolo de aetherium | Tocha de aether |
+| Forest | Living wood | Torch |
+| Snow | Boreal wood | Ice torch |
+| Desert | Sandstone | Desert torch |
+| Jungle | Rich mahogany | Jungle torch |
+| Ocean | Coral, palm wall | Coral torch |
+| Mushroom | Glowing mushroom | Mushroom torch |
+| Corruption | Ebonwood | Corrupt torch |
+| Crimson | Shadewood | Crimson torch |
+| Hallow | Pearlwood | Hallowed torch |
+| Underworld | Obsidian | Demon torch |
+| Sky | Skyware, sunplate | Torch |
+| Granite | Granite | Torch |
+| Marble | Marble | Torch |
+| Dungeon | Blue dungeon | Bone torch |
+| Aether | Crystal, aetherium brick | Aether torch |
 
-Todos os 15 temas passam na checagem de moradia de NPC.
+All 15 themes pass the NPC housing check.
 
-### Planta: Mansão Subterrânea (`MansionBlueprint`)
+### Blueprint: Underground Mansion (`MansionBlueprint`)
 
-Andares de quartos no estilo da Dinastia, espelhados em volta de um **salão central** cujos
-pisos intermediários são plataformas para subir e descer. Cada quarto tem mesa, cadeira,
-bancada, cama e lustre, e é uma **moradia de NPC independente**, com portas ligando quartos
-vizinhos e o salão. Um **poço com corda** sobe do telhado até a superfície. Padrão: 3 andares
-com 2 quartos de cada lado, ou seja, 12 quartos (configurável).
+Floors of Dynasty-style rooms, mirrored around a **central hall** whose intermediate
+floors are platforms for going up and down. Each room has a table, chair,
+work bench, bed and chandelier, and is an **independent NPC home**, with doors connecting neighboring
+rooms and the hall. A **rope shaft** climbs from the roof to the surface. Default: 3 floors
+with 2 rooms on each side, that is, 12 rooms (configurable).
 
-### Planta: Estação Espacial (`SpaceStationBlueprint`)
+### Blueprint: Space Station (`SpaceStationBlueprint`)
 
-Módulo central habitável de meteorito com faixa de janelas de vidro, portas nos dois lados e
-passarelas marcianas saindo delas; braços com **painéis solares de gemspark de safira** que
-brilham, antena com luz na ponta e motor com propulsores de gemspark de rubi. Nada precisa de
-chão, então ela flutua onde você clicar; fica melhor na camada do espaço.
+Livable meteorite central module with a strip of glass windows, doors on both sides and Martian
+walkways extending from them; arms with **sapphire gemspark solar panels** that
+glow, an antenna with a light at the tip and an engine with ruby gemspark thrusters. Nothing needs
+ground, so it floats wherever you click; it looks best in the space layer.
 
-### Planta: Ponte da Parede de Carne (`HellBridgeBlueprint`)
+### Blueprint: Wall of Flesh Bridge (`HellBridgeBlueprint`)
 
-Túnel de 600 tiles (configurável até 2000) com **chão de asfalto**, **teto de obsidiana** e
-**laterais fechadas** para a lava não entrar, uma segunda faixa de plataformas na metade da
-altura para desviar, e fogueiras, lanternas de coração e estrelas na garrafa em todo o
-comprimento. Os **baús sombrios** das casas em ruína do submundo são **preservados**: a ponte
-passa em volta deles.
+600-tile tunnel (configurable up to 2000) with an **asphalt floor**, **obsidian ceiling** and
+**closed sides** so lava doesn't get in, a second strip of platforms at half
+height for dodging, and campfires, heart lanterns and stars in a bottle along the whole
+length. The **shadow chests** of the Underworld's ruined houses are **preserved**: the bridge
+goes around them.
 
-### Planta: Oásis (`OasisBlueprint`)
+### Blueprint: Oasis (`OasisBlueprint`)
 
-A linha clicada vira areia sobre areia endurecida (que não cai), com um **lago em forma de
-tigela**, seis **palmeiras** crescidas pela rotina do próprio jogo, um píer de palmeira sobre a
-água e uma fogueira na margem.
+The clicked line becomes sand over hardened sand (which doesn't fall), with a **bowl-shaped
+lake**, six **palm trees** grown by the game's own routine, a palm wood pier over the
+water and a campfire on the shore.
 
-### Planta: Caverna de Shimmer (`ShimmerCaveBlueprint`)
+### Blueprint: Shimmer Cave (`ShimmerCaveBlueprint`)
 
-Cúpula com casca e parede de **aetherium**, **lago de shimmer** no centro entre duas bordas de
-pedra, **ponte de plataformas de cristal** rente às bordas para atravessar sem cair, tochas e
-fogueiras de aether, shimmerflies penduradas e um poço com corda até a superfície. O shimmer
-transforma itens e faz o jogador atravessar o chão, como no jogo.
+Dome with an **aetherium** shell and wall, a **shimmer lake** in the center between two stone
+edges, a **crystal platform bridge** along the edges to cross without falling, aether torches
+and campfires, hanging shimmerflies and a rope shaft up to the surface. Shimmer
+transforms items and makes the player fall through the floor, as in the game.
 
-### Planta: Santuário da Espada (`SwordShrineBlueprint`)
+### Blueprint: Sword Shrine (`SwordShrineBlueprint`)
 
-Reproduz o gerador original do jogo: caverna contornada de grama, parede de flores, trepadeiras
-floridas no teto, água na metade de baixo e um monte de grama no centro com a **espada
-encantada verdadeira** na pedra (tile 187, estilo 17 — o 186 estilo 15 é a falsa). É o mesmo
-tile que o gerador usa para a espada verdadeira. Poço com corda até a superfície.
+Reproduces the game's original generator: grass-outlined cave, flower wall, flowering vines
+on the ceiling, water in the lower half and a grass mound in the center with the **true
+enchanted sword** in the stone (tile 187, style 17 — 186 style 15 is the fake). It is the same
+tile the generator uses for the true sword. Rope shaft up to the surface.
 
-### Planta: Casa Aconchegante (`HouseBlueprint`)
+### Blueprint: Cozy House (`HouseBlueprint`)
 
-Constrói uma casa fechada de **mármore** (bloco e parede de mármore), com **porta nos dois
-lados**, duas tochas, lustre e mobília de mármore: mesa, cadeira, bancada e cama. O
-interior padrão é 16x8 (128 tiles), bem acima dos 60 exigidos pelo jogo, então o cômodo
-**passa na checagem de moradia de NPC** — o mod roda essa checagem depois de construir e
-avisa no chat se por algum motivo falhar.
+Builds an enclosed **marble** house (marble block and wall), with a **door on both
+sides**, two torches, a chandelier and marble furniture: table, chair, work bench and bed. The
+default interior is 16x8 (128 tiles), well above the 60 the game requires, so the room
+**passes the NPC housing check** — the mod runs this check after building and
+warns in chat if for some reason it fails.
 
-Receita: 200 Madeira + 50 Pedra + 10 Tocha, na Bancada de Trabalho.
+Recipe: 200 Wood + 50 Stone + 10 Torch, at the Work Bench.
 
-### Planta: Oficina Completa (`WorkshopBlueprint`)
+### Blueprint: Complete Workshop (`WorkshopBlueprint`)
 
-Constrói um galpão de vários andares com **35 estações de criação e processamento**, cada
-uma com um **baú de madeira ao lado**. Inclui desde a bancada e a fornalha até o Manipulador
-Antigo, o Autohammer, a Fornalha Lihzahrd e o Extratinador, mais a pia (fonte de água para
-receitas) e uma garrafa em cima da mesa.
+Builds a multi-floor shed with **35 crafting and processing stations**, each
+with a **wooden chest next to it**. It includes everything from the work bench and furnace to the Ancient
+Manipulator, the Autohammer, the Lihzahrd Furnace and the Extractinator, plus the sink (water source
+for recipes) and a bottle on the table.
 
-A estrutura é de **placa de conduíte marciano** (bloco e parede), com porta marciana em cada
-ponta do térreo e um poço de plataformas marcianas na esquerda ligando os andares. Com a
-largura padrão (60 tiles por andar) o prédio sai com 5 andares.
+The structure is **Martian conduit plating** (block and wall), with a Martian door at each
+end of the ground floor and a shaft of Martian platforms on the left connecting the floors. With the default
+width (60 tiles per floor) the building comes out with 5 floors.
 
-Blocos, paredes, portas e plataformas são resolvidos a partir do **item** correspondente
-(`ContentSamples`), não de IDs fixos — assim o estilo certo é sempre usado e a parede é
-sempre a versão fabricada, que é a que conta como moradia.
+Blocks, walls, doors and platforms are resolved from the corresponding **item**
+(`ContentSamples`), not from fixed IDs — so the right style is always used and the wall is
+always the crafted version, which is the one that counts as housing.
 
-Receita: 1 Planta: Casa Aconchegante + 300 Madeira + 30 Barras de Ferro/Chumbo + 10 Baús,
-na Bigorna.
+Recipe: 1 Blueprint: Cozy House + 300 Wood + 30 Iron/Lead Bars + 10 Chests,
+at the Anvil.
 
-### Planta: Oficina Mágica (`MagicWorkshopBlueprint`) — requer Magic Storage
+### Blueprint: Magic Workshop (`MagicWorkshopBlueprint`) — requires Magic Storage
 
-Só existe quando o mod [Magic Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=2563309347)
-está ativo; sem ele, o item não é carregado e o resto do mod funciona normalmente.
+It only exists when the [Magic Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=2563309347)
+mod is active; without it, the item is not loaded and the rest of the mod works normally.
 
-É a mesma oficina marciana com as 35 estações, mas **sem baús**. No lugar deles, o térreo
-recebe uma rede completa do Magic Storage, montada como uma faixa contínua de componentes
-encostados, que por isso já nascem conectados sem precisar de conectores:
+It is the same Martian workshop with the 35 stations, but **without chests**. In their place, the ground floor
+receives a complete Magic Storage network, assembled as a continuous strip of adjacent
+components, which therefore are born connected without needing connectors:
 
-- Storage Heart, Storage Access, Crafting Access, Decrafting Access e Environment Access;
-- Storage Units no tier escolhido (padrão: 20 unidades de Pedra Infernal), numa segunda
-  fileira empilhada se não couberem na primeira;
-- a **Crafting Access já vem carregada** com as bancadas em forma de item (34 estações, todas
-  menos a cadeira, mais a garrafa para alquimia). No Magic Storage, as bancadas colocadas no
-  mundo não contam para a Crafting Access, só as que estão nos slots dela.
+- Storage Heart, Storage Access, Crafting Access, Decrafting Access and Environment Access;
+- Storage Units in the chosen tier (default: 20 Hellstone units), in a second
+  stacked row if they don't fit in the first;
+- the **Crafting Access comes already loaded** with the stations in item form (34 stations, all
+  except the chair, plus the bottle for alchemy). In Magic Storage, stations placed in the
+  world don't count for the Crafting Access, only those in its slots.
 
-Cada componente é colocado como um jogador colocaria: o mod roda o hook de pós-colocação do
-próprio tile, que cria a tile entity e a liga à rede. A integração não referencia o assembly do
-Magic Storage — acha o conteúdo pelo nome e usa reflexão só para chamar `TryDepositStation`.
+Each component is placed as a player would place it: the mod runs the tile's own
+post-placement hook, which creates the tile entity and links it to the network. The integration does not reference
+Magic Storage's assembly — it finds the content by name and uses reflection only to call `TryDepositStation`.
 
-Receita: 1 Planta: Oficina Completa + 1 Storage Heart + 1 Crafting Access, na Bigorna.
+Recipe: 1 Blueprint: Complete Workshop + 1 Storage Heart + 1 Crafting Access, at the Anvil.
 
-### Planta: Terreno Plano (`FlatlandBlueprint`)
+### Blueprint: Flatland (`FlatlandBlueprint`)
 
-A linha clicada vira uma **superfície de grama** com 200 tiles de largura (configurável até
-600). Tudo acima dela, 40 tiles por padrão, é removido: blocos, árvores, paredes de fundo e
-líquidos. Abaixo, cada buraco é **aterrado com terra** até encontrar chão sólido (até 25
-tiles), então vales e bocas de caverna somem. Clicar um pouco acima do chão sobe o nível
-do terreno inteiro.
+The clicked line becomes a **grass surface** 200 tiles wide (configurable up to
+600). Everything above it, 40 tiles by default, is removed: blocks, trees, background walls and
+liquids. Below, each hole is **filled with dirt** until solid ground is found (up to 25
+tiles), so valleys and cave mouths disappear. Clicking a bit above the ground raises the level
+of the whole terrain.
 
-Os blocos removidos **não viram item**: numa área desse tamanho, isso estouraria o limite de
-itens soltos no mundo.
+Removed blocks **don't become items**: in an area this size, that would exceed the limit of
+loose items in the world.
 
-Receita: 100 Terra + 10 Bombas + 1 Semente de Grama, na Bancada de Trabalho.
+Recipe: 100 Dirt + 10 Bombs + 1 Grass Seeds, at the Work Bench.
 
-### Planta: Arena de Chefe (`ArenaBlueprint`)
+### Blueprint: Boss Arena (`ArenaBlueprint`)
 
-Campo aberto de 200 tiles com **chão de asfalto** (bônus de velocidade) e **5 camadas de
-plataforma de madeira** a cada 10 tiles (largura, camadas e espaçamento configuráveis). Todas
-as fontes de buff fixas do jogo estão espalhadas por ela:
+Open field of 200 tiles with an **asphalt floor** (speed bonus) and **5 layers of
+wooden platform** every 10 tiles (width, layers and spacing configurable). All the game's
+fixed buff sources are spread across it:
 
-- **fogueiras** no chão e em todas as camadas, a cada 30 tiles (Fogo Aconchegante);
-- **lanternas de coração** (Lâmpada de Coração) e **estrelas na garrafa** (regeneração de
-  mana) penduradas embaixo de todas as camadas;
-- **piscina de mel** no centro do chão (Mel);
-- no chão, ao lado da piscina: girassol (num pedacinho de grama, que é onde ele cresce),
-  bola de cristal, caixa de munição, mesa enfeitiçada, pedra de amolar, mesa de guerra,
-  fatia de bolo, estátua de Bast e gnomo de jardim.
+- **campfires** on the floor and on all layers, every 30 tiles (Cozy Fire);
+- **heart lanterns** (Heart Lamp) and **stars in a bottle** (mana
+  regeneration) hanging beneath all the layers;
+- **honey pool** in the center of the floor (Honey);
+- on the floor, next to the pool: sunflower (on a small patch of grass, which is where it grows),
+  crystal ball, ammo box, bewitching table, sharpening station, war table,
+  slice of cake, Bast statue and garden gnome.
 
-Receita: 200 Plataformas de Madeira + 5 Fogueiras + 2 Lanternas de Coração + 1 Balde de
-Mel, na Bigorna.
+Recipe: 200 Wood Platforms + 5 Campfires + 2 Heart Lanterns + 1 Honey
+Bucket, at the Anvil.
 
-## Como funciona
+## How it works
 
-- Enquanto a planta está na mão, um retângulo translúcido na cor da planta mostra exatamente
-  a área que será ocupada.
-- O tile clicado vira o **piso** da estrutura, no centro dela: a construção cresce para cima
-  a partir do cursor.
-- A área é limpa antes de construir. Na casa e nas oficinas os blocos removidos caem como
-  item por padrão (desligável na configuração); nas construções grandes eles somem.
-- Baús, cômodas, altares demoníacos e peças do Magic Storage **nunca são destruídos**:
-  - terreno plano, arena e ponte do submundo constroem **em volta** deles e avisam quantos
-    tiles foram preservados;
-  - as outras construções **se recusam** e pedem outro lugar, porque um baú no meio quebraria
-    o cômodo ou a caverna.
-- Mansão, caverna de shimmer e santuário, feitos para o subsolo, abrem um **poço com corda**
-  até a superfície.
+- While the blueprint is in hand, a translucent rectangle in the blueprint's color shows exactly
+  the area that will be occupied.
+- The clicked tile becomes the structure's **floor**, at its center: the build grows upward
+  from the cursor.
+- The area is cleared before building. In the house and workshops, removed blocks drop as
+  items by default (can be turned off in the configuration); in large builds they vanish.
+- Chests, dressers, demon altars and Magic Storage parts are **never destroyed**:
+  - flatland, arena and Underworld bridge build **around** them and warn how many
+    tiles were preserved;
+  - the other builds **refuse** and ask for another place, because a chest in the middle would break
+    the room or the cave.
+- Mansion, shimmer cave and shrine, made for underground, open a **rope shaft**
+  up to the surface.
 
-## Configuração
+## Configuration
 
-No menu de mods, em *Configurações*:
+In the mods menu, under *Settings*:
 
-| Opção | Padrão | O que faz |
+| Option | Default | What it does |
 | --- | --- | --- |
-| Largura/Altura interna da casa | 16 x 8 | Tamanho do cômodo |
-| Largura de cada andar da oficina | 60 | Mais largo = prédio mais baixo |
-| Baú ao lado de cada bancada | ligado | Desligue para só as estações |
-| Tier das unidades do Magic Storage | Pedra Infernal | Básica até Terra |
-| Quantidade de unidades do Magic Storage | 20 | Limitada a duas fileiras no térreo |
-| Largura / altura livre / aterro do terreno | 200 / 40 / 25 | Tamanho da área aplainada |
-| Largura / camadas / espaçamento da arena | 200 / 5 / 10 | Tamanho da arena |
-| Andares / quartos por lado da mansão | 3 / 2 | Tamanho da mansão |
-| Largura da ponte do submundo | 600 | Comprimento do túnel |
-| Baús por andar do arsenal | 20 | Largura do prédio |
-| Incluir itens de outros mods no arsenal | desligado | Com mods grandes vira centenas de baús |
-| Soltar os blocos removidos | ligado | Desligue para apagar o terreno sem virar item |
-| Distância máxima (multiplayer) | 200 | Limite entre jogador e ponto de construção |
+| House interior width/height | 16 x 8 | Room size |
+| Width of each workshop floor | 60 | Wider = lower building |
+| Chest next to each work bench | on | Turn off for stations only |
+| Magic Storage unit tier | Hellstone | Basic to Terra |
+| Magic Storage unit count | 20 | Limited to two rows on the ground floor |
+| Flatland width / free height / fill | 200 / 40 / 25 | Size of the flattened area |
+| Arena width / layers / spacing | 200 / 5 / 10 | Arena size |
+| Mansion floors / rooms per side | 3 / 2 | Mansion size |
+| Underworld bridge width | 600 | Tunnel length |
+| Armory chests per floor | 20 | Building width |
+| Include items from other mods in the armory | off | With large mods it becomes hundreds of chests |
+| Drop removed blocks | on | Turn off to erase terrain without it becoming items |
+| Maximum distance (multiplayer) | 200 | Limit between player and build point |
+
+## Language
+
+English (`en-US`) is the default. Portuguese (`pt-BR`) is included: switch it in Terraria under
+*Settings > Language* and the item names, tooltips, build messages, chest names and config labels follow.
+All texts, including the ones the code shows in game, live in `Localization/*.hjson` (read through
+`Common/Loc.cs`); to add a language, copy `en-US_Mods.HouseInAClick.hjson` and translate the values.
 
 ## Multiplayer
 
-O cliente só envia um pedido; **quem constrói é o servidor**, que valida a distância e
-sincroniza os tiles de volta. Assim os baús e o framing ficam consistentes para todo mundo.
+The client only sends a request; **the server does the building**, validating the distance and
+syncing the tiles back. This way chests and framing stay consistent for everyone.
 
-## Estrutura do repositório
+## Repository structure
 
-| Caminho | Conteúdo |
+| Path | Contents |
 | --- | --- |
-| `HouseInAClick.cs` | Classe do mod; recebe o pacote de pedido de construção (`BuildRequest`) |
-| `Content/Items/` | Os itens de planta (código e ícone `.png`), a base `BlueprintItem` e a `BlueprintCrate` |
-| `Common/` | Construtores de cada estrutura (`*Builder.cs`), catálogos do arsenal, temas, utilitários, configuração, ponte com o Magic Storage, prévia da área e autoteste |
-| `Localization/` | Textos em `en-US` e `pt-BR` (`.hjson`) |
-| `build.txt` | Metadados do mod (autor, versão, nome, lado) |
-| `description.txt` | Descrição do mod |
+| `HouseInAClick.cs` | Mod class; receives the build request packet (`BuildRequest`) |
+| `Content/Items/` | The blueprint items (code and `.png` icon), the `BlueprintItem` base and the `BlueprintCrate` |
+| `Common/` | Builders for each structure (`*Builder.cs`), armory catalogs, themes, utilities, configuration, Magic Storage bridge, area preview and self-test |
+| `Localization/` | Texts in `en-US` (default) and `pt-BR` (`.hjson`) |
+| `build.txt` | Mod metadata (author, version, name, side) |
+| `description.txt` | Mod description |
 
-## Desenvolvimento
+## Development
 
-O `HouseInAClick.csproj` mira `net8.0` e importa o `tMLMod.targets` do tModLoader a partir do
-caminho padrão da Steam (`C:\Program Files (x86)\Steam\steamapps\common\tModLoader`). Se o seu
-tModLoader estiver em outro lugar, ajuste esse caminho no `.csproj`. Para desenvolver, deixe a
-pasta do projeto em `Documents\My Games\Terraria\tModLoader\ModSources\HouseInAClick` (ou crie uma
-junção para ela).
+`HouseInAClick.csproj` targets `net8.0` and imports tModLoader's `tMLMod.targets` from the
+default Steam path (`C:\Program Files (x86)\Steam\steamapps\common\tModLoader`). If your
+tModLoader is somewhere else, adjust this path in the `.csproj`. To develop, leave the
+project folder at `Documents\My Games\Terraria\tModLoader\ModSources\HouseInAClick` (or create a
+junction to it).
 
 ```bash
 dotnet build
 ```
 
-Isso compila e empacota o `.tmod` direto na pasta `Mods`.
+This builds and packages the `.tmod` straight into the `Mods` folder.
 
-### Autoteste headless
+### Headless self-test
 
-`Common/BuildSelfTest.cs` constrói todas as estruturas durante o worldgen, cada uma num lugar
-coerente (céu, superfície, subsolo, submundo), e registra no log o que realmente foi colocado:
-moradias válidas, rede do Magic Storage ligada ao Heart, lava dentro do túnel, a espada
-verdadeira e tiles que ficaram sem enquadramento. A oficina mágica só entra se o Magic Storage
-estiver carregado. Só roda com a variável de ambiente
+`Common/BuildSelfTest.cs` builds all the structures during worldgen, each in a
+coherent place (sky, surface, underground, underworld), and logs what was actually placed:
+valid homes, Magic Storage network connected to the Heart, lava inside the tunnel, the true
+sword and tiles left without framing. The magic workshop is only included if Magic Storage
+is loaded. It only runs with the environment variable
 `HIAC_SELFTEST=1`:
 
 ```bash
 cd "/c/Program Files (x86)/Steam/steamapps/common/tModLoader" && HIAC_SELFTEST=1 ./dotnet/dotnet.exe tModLoader.dll -server -nosteam -noupnp -autocreate 1 -worldname Teste -world /tmp/Teste.wld -players 1 -port 7790
 ```
 
-Depois procure por `SELFTEST` em `tModLoader-Logs/server.log`.
+Then look for `SELFTEST` in `tModLoader-Logs/server.log`.

@@ -38,24 +38,24 @@ namespace HouseInAClick.Common
 	{
 		/// <summary>Chest name (max 20 characters in game, leaving room for " 10/12") and the chest item used.</summary>
 		public static readonly Dictionary<ArmoryCategory, (string Name, int Chest)> Info = new() {
-			[ArmoryCategory.Melee] = ("Corpo a corpo", ItemID.GoldChest),
+			[ArmoryCategory.Melee] = ("CorpoACorpo", ItemID.GoldChest),
 			[ArmoryCategory.Spears] = ("Lancas", ItemID.ShadowChest),
 			[ArmoryCategory.Yoyos] = ("Ioios", ItemID.IvyChest),
 			[ArmoryCategory.Bows] = ("Arcos", ItemID.LivingWoodChest),
-			[ArmoryCategory.Guns] = ("Armas de fogo", ItemID.MeteoriteChest),
+			[ArmoryCategory.Guns] = ("ArmasDeFogo", ItemID.MeteoriteChest),
 			[ArmoryCategory.Launchers] = ("Lancadores", ItemID.MartianChest),
-			[ArmoryCategory.OtherRanged] = ("Longo alcance", ItemID.Barrel),
+			[ArmoryCategory.OtherRanged] = ("LongoAlcance", ItemID.Barrel),
 			[ArmoryCategory.Magic] = ("Magia", ItemID.CrystalChest),
 			[ArmoryCategory.Minions] = ("Lacaios", ItemID.PearlwoodChest),
 			[ArmoryCategory.Sentries] = ("Sentinelas", ItemID.SkywareChest),
 			[ArmoryCategory.Whips] = ("Chicotes", ItemID.RichMahoganyChest),
 			[ArmoryCategory.Throwing] = ("Arremessaveis", ItemID.WaterChest),
-			[ArmoryCategory.OtherWeapons] = ("Outras armas", ItemID.Chest),
+			[ArmoryCategory.OtherWeapons] = ("OutrasArmas", ItemID.Chest),
 			[ArmoryCategory.Pickaxes] = ("Picaretas", ItemID.GraniteChest),
-			[ArmoryCategory.Hamaxes] = ("Martelo-machados", ItemID.MarbleChest),
+			[ArmoryCategory.Hamaxes] = ("MarteloMachados", ItemID.MarbleChest),
 			[ArmoryCategory.Axes] = ("Machados", ItemID.BorealWoodChest),
 			[ArmoryCategory.Hammers] = ("Martelos", ItemID.ObsidianChest),
-			[ArmoryCategory.FishingPoles] = ("Varas de pesca", ItemID.IceChest),
+			[ArmoryCategory.FishingPoles] = ("VarasDePesca", ItemID.IceChest),
 			[ArmoryCategory.Hooks] = ("Ganchos", ItemID.SpiderChest),
 			[ArmoryCategory.Ammo] = ("Municao", ItemID.DynastyChest)
 		};
@@ -66,11 +66,12 @@ namespace HouseInAClick.Common
 
 		private static List<(ArmoryCategory Category, List<int> Items)> cached;
 		private static bool cachedModded;
+		private static int cachedLang;
 
 		/// <summary>Categories in display order, each with its items sorted by id.</summary>
 		public static List<(ArmoryCategory Category, List<int> Items)> Build(bool includeModded)
 		{
-			if (cached != null && cachedModded == includeModded)
+			if (cached != null && cachedModded == includeModded && cachedLang == Terraria.Localization.Language.ActiveCulture.LegacyId)
 				return cached;
 
 			var buckets = new SortedDictionary<ArmoryCategory, List<int>>();
@@ -98,6 +99,7 @@ namespace HouseInAClick.Common
 				cached.Add((pair.Key, pair.Value));
 
 			cachedModded = includeModded;
+			cachedLang = Terraria.Localization.Language.ActiveCulture.LegacyId;
 			return cached;
 		}
 
@@ -107,8 +109,8 @@ namespace HouseInAClick.Common
 			var named = new List<(string, int, List<int>)>();
 			foreach ((ArmoryCategory category, List<int> items) in Build(includeModded))
 			{
-				(string name, int chest) = Info[category];
-				named.Add((name, chest, items));
+				(string key, int chest) = Info[category];
+				named.Add((Loc.Chest(key), chest, items));
 			}
 
 			return named;

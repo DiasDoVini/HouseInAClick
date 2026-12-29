@@ -2,79 +2,151 @@ Items: {
 	HouseBlueprint: {
 		DisplayName: Planta: Casa Aconchegante
 		Tooltip: Constroi uma casa fechada e mobiliada onde voce clicar
+		Usage0: Clique onde quiser: o piso da casa nasce no tile apontado
+		Usage1: Marmore: portas dos dois lados, tochas, lustre, mesa, cadeira, bancada e cama
+		Usage2: O tamanho ja atende a checagem de moradia de NPC
+		Usage3: Tamanho do comodo ajustavel na configuracao do mod
 	}
 
 	BiomeHouseBlueprint: {
 		DisplayName: Planta: Casa do Bioma
 		Tooltip: Uma casa habitavel no tema de cada bioma
+		Switched: Casa do bioma: {0}
+		Current: Tema atual: {0}
+		ModeAuto: automatico (agora: {0})
+		Usage0: Clique onde quiser: uma casa habitavel no tema do bioma
+		Usage1: Madeira, parede, porta, moveis, tocha e lustre do conjunto de cada bioma
+		Usage2: Clique direito troca o tema: automatico ou um bioma fixo
 	}
 
 	WorkshopBlueprint: {
 		DisplayName: Planta: Oficina Completa
 		Tooltip: Constroi uma oficina com todas as bancadas do jogo, cada uma com seu bau
+		Usage0: Clique no chao: o galpao sobe a partir do tile apontado
+		Usage1: Todas as bancadas de criacao e processamento do jogo, com um bau ao lado de cada uma
+		Usage2: Placa de conduite marciano, portas nas duas pontas e plataformas ligando os andares
+		Usage3: Ocupa muito espaco: use em terreno livre
 	}
 
 	MagicWorkshopBlueprint: {
 		DisplayName: Planta: Oficina Magica
 		Tooltip: Oficina completa com uma rede do Magic Storage ja montada e conectada
+		Usage0: Clique no chao: o galpao sobe a partir do tile apontado
+		Usage1: Todas as bancadas do jogo, sem baus: tudo fica no Magic Storage
+		Usage2: Terreo com Storage Heart, acessos de armazenamento, criacao, descriacao e ambiente, e unidades ja conectadas
+		Usage3: A Crafting Access ja vem carregada com todas as bancadas
+		Usage4: Tier e quantidade de unidades ajustaveis na configuracao do mod
 	}
 
 	FlatlandBlueprint: {
 		DisplayName: Planta: Terreno Plano
 		Tooltip: Aplaina uma faixa enorme de terreno onde voce clicar
+		Usage0: Clique no chao: a linha apontada vira uma superficie plana de grama
+		Usage1: Remove tudo acima: blocos, arvores, paredes e liquidos
+		Usage2: Aterra os buracos e vales abaixo com terra
+		Usage3: Os blocos removidos somem, nao viram item
 	}
 
 	ArenaBlueprint: {
 		DisplayName: Planta: Arena de Chefe
 		Tooltip: Arena para lutas contra chefes, com plataformas e todos os buffs de ambiente
+		Usage0: Clique no chao: a arena sobe a partir do tile apontado
+		Usage1: Chao de asfalto e varias camadas de plataforma
+		Usage2: Fogueiras, lanternas de coracao, estrelas na garrafa e piscina de mel
+		Usage3: Girassol, bola de cristal, caixa de municao, mesa enfeiticada, afiador, mesa de guerra, bolo, estatua de Bast e gnomo
+		Usage4: Largura, camadas e espacamento ajustaveis na configuracao do mod
 	}
 
 	MansionBlueprint: {
 		DisplayName: Planta: Mansao Subterranea
 		Tooltip: Mansao de varios andares com quartos para NPCs
+		Usage0: Clique no subsolo: a mansao sobe a partir do tile apontado
+		Usage1: Andares de quartos da Dinastia em volta de um salao central com plataformas
+		Usage2: Cada quarto e uma moradia de NPC, com portas entre quartos e para o salao
+		Usage3: Um poco com corda leva do telhado ate a superficie
+		Usage4: Andares e quartos por lado ajustaveis na configuracao do mod
 	}
 
 	SpaceStationBlueprint: {
 		DisplayName: Planta: Estacao Espacial
 		Tooltip: Estacao espacial flutuante com modulo habitavel e paineis solares
+		Usage0: Clique no ceu: a estacao nasce no tile apontado, flutuando
+		Usage1: Modulo central habitavel de meteorito com janelas de vidro
+		Usage2: Passarelas, bracos com paineis solares, antena e motor
+		Usage3: Fica melhor bem no alto, na camada do espaco
 	}
 
 	HellBridgeBlueprint: {
 		DisplayName: Planta: Ponte da Parede de Carne
 		Tooltip: Tunel de batalha no submundo para enfrentar a Parede de Carne
+		Usage0: Clique no submundo: um tunel de batalha contra a Parede de Carne
+		Usage1: Chao de asfalto, teto de obsidiana e laterais fechadas contra a lava
+		Usage2: Segunda faixa de plataformas, fogueiras, lanternas de coracao e estrelas na garrafa
+		Usage3: Baus e altares no caminho sao preservados
+		Usage4: Largura ajustavel na configuracao do mod
 	}
 
 	OasisBlueprint: {
 		DisplayName: Planta: Oasis
 		Tooltip: Lago com palmeiras, areia e pier
+		Usage0: Clique no chao: um oasis nasce no tile apontado
+		Usage1: Lago em forma de tigela, areia, palmeiras, pier e fogueira
+		Usage2: Use no deserto para pescar os peixes do oasis
 	}
 
 	ShimmerCaveBlueprint: {
 		DisplayName: Planta: Caverna de Shimmer
 		Tooltip: Caverna de aetherium com um lago de shimmer
+		Usage0: Clique no subsolo: uma caverna de shimmer nasce no tile apontado
+		Usage1: Cupula de aetherium com lago de shimmer e ponte de cristal
+		Usage2: Tochas e fogueiras de aether e shimmerflies penduradas
+		Usage3: Um poco com corda leva ate a superficie
+		Usage4: Cuidado: o shimmer transforma itens e faz voce atravessar o chao
 	}
 
 	SwordShrineBlueprint: {
 		DisplayName: Planta: Santuario da Espada
 		Tooltip: Caverna com a espada encantada verdadeira na pedra
+		Usage0: Clique no subsolo: um santuario da espada nasce com centro no tile apontado
+		Usage1: Caverna de grama com trepadeiras floridas, agua e o monte da espada
+		Usage2: A espada na pedra e a verdadeira: quebre para ganhar a Espada Encantada
+		Usage3: Um poco com corda leva ate a superficie
 	}
 
 	ArmoryBlueprint: {
 		DisplayName: Planta: Arsenal de Testes
 		Tooltip: Baus com todas as armas, ferramentas e municoes, separados por categoria
+		Switched: Arsenal: {0}
+		Current: Arsenal atual: {0}
+		Usage0: Clique no chao: um arsenal de testes sobe a partir do tile apontado
+		Usage1: Tudo do jogo: armas, ferramentas e municoes separadas por categoria
+		Usage2: Artes da Guerra: baus nas categorias do documento de cobertura, com as listas de cada arte
+		Usage3: Plano tematico: um bau por familia de material, nas listas do plano tematico
+		Usage4: O nome do bau mostra a categoria; cada categoria usa um tipo de bau diferente
+		Usage5: Terreo com bonecos de treino para testar o dano
+		Usage6: Clique direito troca entre os tres arsenais
 	}
 
 	FarmBlueprint: {
 		DisplayName: Planta: Fazendas
 		Tooltip: As fazendas classicas do Terraria; clique direito troca qual sera construida
+		Switched: Fazenda: {0}
+		Current: Fazenda atual: {0}
+		Usage0: Clique no chao: a fazenda escolhida sobe a partir do tile apontado
+		Usage1: Mobs (AFK): plataformas de spawn, lava rasa, velas d agua e cabine segura
+		Usage2: Ervas: as 7 ervas plantadas nos vasos certos, crescem em qualquer bioma
+		Usage3: Estatuas: estatuas de slime, coracao e estrela ligadas a temporizadores
+		Usage4: Cristais: fileiras de pedra perola (use no Consagrado)
+		Usage5: Cogumelos: grama de cogumelo sobre lama, para o bioma e os vermes trufa
+		Usage6: Clique direito troca a fazenda
 	}
 
 	BlueprintCrate: {
 		DisplayName: Caixa de Plantas
 		Tooltip: Feita com um bloco de terra
+		OpenHint: Clique direito para abrir: uma de cada planta do House In A Click
 	}
 }
-
 Configs: {
 	HouseInAClickConfig: {
 		DisplayName: House In A Click
@@ -192,42 +264,282 @@ Configs: {
 
 		Basic: {
 			Label: Basica
-			// Tooltip: ""
 		}
 
 		Demonite: {
 			Label: Demonita
-			// Tooltip: ""
 		}
 
 		Crimtane: {
 			Label: Carmesim
-			// Tooltip: ""
 		}
 
 		Hellstone: {
 			Label: Pedra infernal
-			// Tooltip: ""
 		}
 
 		Hallowed: {
 			Label: Consagrada
-			// Tooltip: ""
 		}
 
 		BlueChlorophyte: {
 			Label: Clorofita azul
-			// Tooltip: ""
 		}
 
 		Luminite: {
 			Label: Luminita
-			// Tooltip: ""
 		}
 
 		Terra: {
 			Label: Terra
-			// Tooltip: ""
 		}
 	}
+}
+Messages: {
+	TooFar: Longe demais para construir ai.
+	UnknownStructure: Construcao desconhecida.
+	AreaBlocked: Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.
+	Preserved: " {0} tiles de baus ou altares foram preservados."
+	PreservedOnPath: " {0} tiles de baus ou altares foram preservados no caminho."
+
+	Arena: {
+		NoSpace: Nao ha espaco para a arena aqui. Tente mais longe das bordas e do ceu.
+		Done: Arena pronta: {0} de largura, {1} camadas de plataforma, {2} fogueiras, {3} lanternas de coracao, {4} estrelas na garrafa, {5} estacoes de buff e piscina de mel.
+	}
+
+	Armory: {
+		TooClose: Muito perto da borda do mundo para o arsenal.
+		NoRoom: O mundo nao tem espaco para mais {0} baus.
+		Done: Arsenal ({0}) pronto: {1} de {2} itens em {3} baus, {4} categorias, {5} bonecos de treino. Passe o mouse no bau para ver a categoria.
+		Unresolved: " Nao encontrei {0} itens citados: {1}."
+		NameWarArts: Artes da Guerra
+		NameThemed: Plano tematico
+		NameAll: Tudo do jogo
+	}
+
+	Farm: {
+		TooClose: Muito perto da borda do mundo para a fazenda.
+		Done: Fazenda de {0} pronta: {1}
+
+		Name: {
+			Mobs: Mobs (AFK)
+			Herbs: Ervas
+			Statues: Estatuas
+			Crystals: Cristais
+			Mushrooms: Cogumelos
+			Default: Fazenda
+		}
+
+		Detail: {
+			Mobs: "{0} tiles de plataforma de spawn, lava rasa em {1} tiles (as drops sobrevivem), {2} velas d agua e cabine AFK com cadeira."
+			Herbs: "{0} mudas em {1} vasos, as 7 ervas do jogo (crescem em qualquer bioma no vaso certo)."
+			Statues: "{0} estatuas ligadas por {1} tiles de fio vermelho a temporizadores de 1 segundo. Clique direito no temporizador para ligar."
+			Crystals: "{0} fileiras com {1} blocos de pedra perola. Os cristais so nascem no Consagrado."
+			MushroomsEnough: "{0} fileiras com {1} blocos de grama de cogumelo sobre lama, o suficiente para formar o bioma."
+			Mushrooms: "{0} fileiras com {1} blocos de grama de cogumelo sobre lama."
+		}
+	}
+
+	Flatland: {
+		TooClose: Muito perto da borda do mundo para aplainar aqui.
+		Done: Terreno plano pronto: {0} tiles de largura, {1} de altura livre, {2} tiles aterrados.
+	}
+
+	HellBridge: {
+		TooClose: Muito perto da borda do mundo para a ponte.
+		Done: Ponte para a Parede de Carne pronta: {0} tiles, {1} fogueiras, {2} lanternas de coracao, {3} estrelas na garrafa.
+		Hint: " Dica: ela foi feita para o submundo."
+	}
+
+	House: {
+		TooClose: Muito perto da borda do mundo para construir aqui.
+		Blocked: Tem um bau, comoda, altar ou peca do Magic Storage no caminho. Escolha outro lugar.
+		Valid: Casa ({0}) pronta! O quarto passou na checagem de moradia ({1} portas).
+		InvalidHousing: Casa ({0}) construida, mas a checagem de moradia falhou. Veja se algo bloqueia as paredes.
+		NoDoors: Casa ({0}) construida, mas as portas nao couberam. Confira as entradas.
+	}
+
+	Mansion: {
+		TooClose: Muito perto da borda do mundo para a mansao.
+		Done: Mansao pronta: {0} andares, {1} quartos ({2} validos para NPC), {3} portas, poco de acesso de {4} tiles.
+	}
+
+	Oasis: {
+		TooClose: Muito perto da borda do mundo para o oasis.
+		Done: Oasis pronto: lago com {0} tiles de agua, {1} palmeiras, pier{2}.
+		AndCampfire: " e fogueira"
+	}
+
+	Shimmer: {
+		TooClose: Muito perto da borda do mundo para a caverna.
+		Done: Caverna de shimmer pronta: {0} tiles de shimmer, ponte de cristal, {1} luzes, poco de acesso de {2} tiles. Cuidado: o shimmer transforma itens e faz voce atravessar o chao.
+	}
+
+	Space: {
+		TooClose: Muito perto da borda do mundo para a estacao.
+		DoneValid: Estacao espacial pronta: modulo central habitavel, {0} portas, {1} paineis solares.
+		DoneInvalid: Estacao espacial pronta: modulo central construido, mas a checagem de moradia falhou, {0} portas, {1} paineis solares.
+		Hint: " Dica: ela fica mais bonita no espaco, bem no alto do ceu."
+	}
+
+	Shrine: {
+		TooClose: Muito perto da borda do mundo para o santuario.
+		Done: Santuario pronto: espada encantada no monte, {0} tiles de agua, {1} trepadeiras, poco de acesso de {2} tiles.
+		NoSword: Santuario construido, mas a espada nao encaixou no monte.
+	}
+
+	Workshop: {
+		NeedsMagicStorage: O mod Magic Storage precisa estar ativo para a oficina magica.
+		NoSpace: Nao ha espaco para a oficina aqui. Tente mais longe das bordas e do ceu.
+		DoneMagic: Oficina magica pronta: {0} estacoes em {1} andares. {2}
+		Done: Oficina pronta: {0} estacoes e {1} baus em {2} andares.
+		Failed: " {0} estacoes nao couberam."
+		Storage: Magic Storage: {0} unidades {1}
+		StorageLoaded: , {0} bancadas carregadas na Crafting Access.
+		StorageNotLoaded: , mas nao consegui carregar as bancadas na Crafting Access.
+		StorageMissing: " {0} pecas nao encaixaram."
+	}
+}
+Themes: {
+	Forest: Floresta
+	Snow: Neve
+	Desert: Deserto
+	Jungle: Selva
+	Ocean: Oceano
+	Mushroom: Cogumelo
+	Corruption: Corrupcao
+	Crimson: Carmesim
+	Hallow: Consagrado
+	Underworld: Submundo
+	Sky: Ceu
+	Granite: Granito
+	Marble: Marmore
+	Dungeon: Masmorra
+	Aether: Aether
+	Meteorite: Meteorito
+	Dynasty: Dinastia
+}
+Chests: {
+	AmmoPrefix: "Mun "
+	Madeiras: Madeiras
+	Cactos: Cactos
+	CobreEEstanho: Cobre e estanho
+	FerroEChumbo: Ferro e chumbo
+	PrataETungstenio: Prata e tungstenio
+	OuroEPlatina: Ouro e platina
+	CajadosDeGema: Cajados de gema
+	Meteorito: Meteorito
+	Cristal: Cristal
+	DemonitaEEscama: Demonita e escama
+	CarmimETecido: Carmim e tecido
+	Hellstone: Hellstone
+	Selva: Selva
+	Abelha: Abelha
+	OssoEMasmorra: Osso e masmorra
+	Gelo: Gelo
+	DesertoEFossil: Deserto e fossil
+	Ceu: Ceu
+	OrbeECoracao: Orbe e coracao
+	CobaltoEPaladio: Cobalto e paladio
+	MithrilEOricalco: Mithril e oricalco
+	AdamantiteETitan: Adamantite e titan
+	Consagrado: Consagrado
+	Clorofita: Clorofita
+	AlmasDaLuz: Almas da Luz
+	AlmasDaNoite: Almas da Noite
+	AlmasPoderVisao: Almas Poder Visao
+	Espectro: Espectro
+	Mimicos: Mimicos
+	Solar: Solar
+	Vortex: Vortex
+	Nebulosa: Nebulosa
+	PoeiraEstelar: Poeira Estelar
+	Duende: Duende
+	Pirata: Pirata
+	LuaDeAbobora: Lua de Abobora
+	LuaGelada: Lua Gelada
+	Marciano: Marciano
+	ExercitoAntigo: Exercito Antigo
+	EclipseSolar: Eclipse Solar
+	LuaDeSangue: Lua de Sangue
+	ChefesPreHardmode: Chefes pre-hardmode
+	Plantera: Plantera
+	Golem: Golem
+	DuqueFishron: Duque Fishron
+	Imperatriz: Imperatriz
+	SenhorDaLua: Senhor da Lua
+	Marinho: Marinho
+	ShroomiteECogumelo: Shroomite e cogumelo
+	Besouro: Besouro
+	Ioios: Ioios
+	FerrHellstone: Ferr hellstone
+	FerrConsagradas: Ferr consagradas
+	FerrOuroPlatina: Ferr ouro platina
+	FerrEspectrais: Ferr espectrais
+	FerrLuminita: Ferr luminita
+	FerrClorofita: Ferr clorofita
+	FerrCobreATungst: Ferr cobre a tungst
+	VarasDePesca: Varas de pesca
+	GLancas: G Lancas
+	GEspadasCurtas: G Espadas curtas
+	GEspadasLongas: G Espadas longas
+	GIoios: G Ioios
+	GManguais: G Manguais
+	GBumerangues: G Bumerangues
+	GArcos: G Arcos
+	GMetralhadoras: G Metralhadoras
+	GLancaFoguetes: G Lanca-foguetes
+	GCajadosMagicos: G Cajados magicos
+	GLivrosDeMagia: G Livros de magia
+	GInvocacao: G Invocacao
+	GChicotes: G Chicotes
+	GPicaretas: G Picaretas
+	GMachados: G Machados
+	GMartelos: G Martelos
+	GBrocas: G Brocas
+	GRedes: G Redes
+	GVarasDePesca: G Varas de pesca
+	GMunicEspecial: G Munic especial
+	GArremesso: G Arremesso
+	GBombas: G Bombas
+	GSemMunicao: G Sem municao
+	XEspadas: X Espadas
+	XLancasECorrent: X Lancas e corrent
+	XADistancia: X A distancia
+	XMunicEspecial: X Munic especial
+	XArremesso: X Arremesso
+	XSemMunicao: X Sem municao
+	FBalaLenta: F Bala lenta
+	FMagiaCanaliz: F Magia canaliz
+	FMagiaSemGrafic: F Magia sem grafic
+	FSentinelas: F Sentinelas
+	SEspadas: S Espadas
+	SIoios: S Ioios
+	SManguais: S Manguais
+	SBumerangues: S Bumerangues
+	SArcos: S Arcos
+	SArmasDeFogo: S Armas de fogo
+	SMagicas: S Magicas
+	SInvocacao: S Invocacao
+	SChicotes: S Chicotes
+	SFerramentas: S Ferramentas
+	Emblemas: Emblemas
+	CorpoACorpo: Corpo a corpo
+	Lancas: Lancas
+	Arcos: Arcos
+	ArmasDeFogo: Armas de fogo
+	Lancadores: Lancadores
+	LongoAlcance: Longo alcance
+	Magia: Magia
+	Lacaios: Lacaios
+	Sentinelas: Sentinelas
+	Chicotes: Chicotes
+	Arremessaveis: Arremessaveis
+	OutrasArmas: Outras armas
+	Picaretas: Picaretas
+	MarteloMachados: Martelo-machados
+	Machados: Machados
+	Martelos: Martelos
+	Ganchos: Ganchos
+	Municao: Municao
 }

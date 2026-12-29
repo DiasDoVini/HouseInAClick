@@ -30,7 +30,7 @@ namespace HouseInAClick.Content.Items
 
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
-			tooltips.Add(new TooltipLine(Mod, "CrateOpen", "Clique direito para abrir: uma de cada planta do House In A Click"));
+			tooltips.Add(new TooltipLine(Mod, "CrateOpen", Loc.T("Items.BlueprintCrate.OpenHint")));
 		}
 
 		public override bool CanRightClick() => true;

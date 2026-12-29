@@ -42,13 +42,13 @@ namespace HouseInAClick.Common
 
 			if (!BuildUtils.AreaInBounds(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Muito perto da borda do mundo para a mansao.";
+				message = Loc.T("Messages.Mansion.TooClose");
 				return false;
 			}
 
 			if (BuildUtils.AreaHasProtectedTiles(area.X, area.Y, area.Width, area.Height))
 			{
-				message = "Tem um bau, comoda, altar ou peca do Magic Storage na area. Escolha outro lugar.";
+				message = Loc.T("Messages.AreaBlocked");
 				return false;
 			}
 
@@ -139,7 +139,7 @@ namespace HouseInAClick.Common
 			int hallCenter = hallWallLeft + 1 + HallWidth / 2;
 			int shaft = RoomKit.DigAccessShaft(hallCenter, roof, 400, FloorRow(floorY, floors - 1) - 1);
 
-			message = $"Mansao pronta: {floors} andares, {rooms} quartos ({valid} validos para NPC), {doors} portas, poco de acesso de {shaft} tiles.";
+			message = Loc.T("Messages.Mansion.Done", floors, rooms, valid, doors, shaft);
 			return true;
 		}
 

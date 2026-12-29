@@ -15,13 +15,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no chao: o galpao sobe a partir do tile apontado",
-			"Todas as bancadas de criacao e processamento do jogo, com um bau ao lado de cada uma",
-			"Placa de conduite marciano, portas nas duas pontas e plataformas ligando os andares",
-			"Ocupa muito espaco: use em terreno livre"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()

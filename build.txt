@@ -1,6 +1,6 @@
-author = Vini
+author = DiasDoVini
 version = 0.1
 displayName = House In A Click
 homepage =
-description = Itens que constroem uma casa habitavel ou uma oficina completa com um unico clique.
+description = Instant-build blueprint items: houses, workshops, arenas, farms and more, built with a single click.
 side = Both

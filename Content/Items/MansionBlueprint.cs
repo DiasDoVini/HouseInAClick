@@ -15,14 +15,6 @@ namespace HouseInAClick.Content.Items
 
 		protected override int UseTime => 45;
 
-		protected override string[] UsageLines => new[] {
-			"Clique no subsolo: a mansao sobe a partir do tile apontado",
-			"Andares de quartos da Dinastia em volta de um salao central com plataformas",
-			"Cada quarto e uma moradia de NPC, com portas entre quartos e para o salao",
-			"Um poco com corda leva do telhado ate a superficie",
-			"Andares e quartos por lado ajustaveis na configuracao do mod"
-		};
-
 		public override void AddRecipes()
 		{
 			CreateRecipe()
